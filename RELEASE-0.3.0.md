@@ -120,7 +120,7 @@
 - Whether the logic may expect you to buy and sell resources at your own market. Heavily biased in logic.
 
  1. _Off:_ the market is never needed to afford anything.
- 2. _On:_ a market with a steady supply of wood or food to sell can stand in for any resource.
+ 2. _On:_ a market with a steady supply of wood to sell can stand in for any resource.
 
 ### New Setting: Partner Trade
 

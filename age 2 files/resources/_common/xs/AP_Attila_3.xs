@@ -34,19 +34,19 @@ bool VictoryChecked() {
 }
 
 void GreenDock1() {
-  AP_Check_Location(10301);
-}
-
-bool GreenDock1Checked() {
-  return (IsCheckedOnServer(10301));
-}
-
-void GreenDock2() {
   AP_Check_Location(10302);
 }
 
-bool GreenDock2Checked() {
+bool GreenDock1Checked() {
   return (IsCheckedOnServer(10302));
+}
+
+void GreenDock2() {
+  AP_Check_Location(10301);
+}
+
+bool GreenDock2Checked() {
+  return (IsCheckedOnServer(10301));
 }
 
 void FindGold() {

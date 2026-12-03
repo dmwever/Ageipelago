@@ -81,7 +81,7 @@ void RefreshTechStatusLine(vector location = cInvalidVector) {
     }
     if (ShouldDecorateLocation(location) == false) {
         if (structGetBool(tech, "hasStatusLine")) {
-            xsSetTechDescription(structGetInt(tech, "id"), 1, xsGetString(tooltipId));
+            xsSetTechDescription(structGetInt(tech, "id"), 1, TechTooltipText(tooltipId));
             structSetBool(tech, "hasStatusLine", false);
         }
         return;

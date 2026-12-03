@@ -59,10 +59,14 @@ string CheckedStatusText(vector location = cInvalidVector, int tooltipId = -1) {
     return (checkedSegment(location) + "\n" + xsGetString(tooltipId));
 }
 
+string TechTooltipText(int tooltipId = -1) {
+    return (strReplace(xsGetString(tooltipId), " (<cost>)\n", "\n(<cost>)\n", 1));
+}
+
 string EffectStatusText(vector location = cInvalidVector, int tooltipId = -1,
                         bool unlocked = false, bool isActive = false) {
     return (checkedSegment(location) + " - " + effectSegment(unlocked, isActive)
-          + "\n" + xsGetString(tooltipId));
+          + "\n" + TechTooltipText(tooltipId));
 }
 
 void RefreshDescriptions() {
