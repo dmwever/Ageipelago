@@ -23,9 +23,13 @@ void main() {
 }
 
 // Scenario-specific locations
+void CheckVictoryLocation() {
+  AP_Check_Location(30300);
+}
+
 void Victory() {
   GiveVictory();
-  AP_Check_Location(30300);
+  CheckVictoryLocation();
 }
 
 bool VictoryChecked() {

@@ -92,6 +92,11 @@ void AP_Write()
     xsCloseFile();
 }
 
+void MarkCompleted() {
+    completed = 1;
+    AnnounceVictory();
+}
+
 void AP_Read()
 {
     bool opened = xsOpenFile("AP");
@@ -175,9 +180,8 @@ void AP_Read()
     if (messages == 1) {
         xsEnableRule("ReadMessages");
     }
-    completed = xsReadInt();
-    if (completed == 1) {
-        AnnounceVictory();
+    if (xsReadInt() == 1) {
+        MarkCompleted();
     }
     AckMercenary(xsReadInt());
     xsCloseFile();
@@ -221,9 +225,8 @@ void ReadScenarioItemFile(string filename = "") {
         return;
     }
     int itemCount = xsGetFileSize() / 4; // byte to int
-    completed = xsReadInt();
-    if (completed == 1) {
-        AnnounceVictory();
+    if (xsReadInt() == 1) {
+        MarkCompleted();
     }
     for (i = 1; < itemCount) {
         int itemId = xsReadInt();
@@ -234,8 +237,7 @@ void ReadScenarioItemFile(string filename = "") {
 }
 
 void GiveVictory() {
-    completed = 1;
-    AnnounceVictory();
+    MarkCompleted();
     AP_Write();
 }
 
