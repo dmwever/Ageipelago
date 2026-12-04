@@ -305,7 +305,10 @@ with `SeatAt(seat)` as the single bounds-checked index-to-instance conversion.
 **Offer** (`OfferSeat`, from `SyncSeat`, from `ReadMercenaryQueue`): disable → `cAttrSetTime` = unit
 count → `cAttrSetName` → `cAttrSetIcon` → enable, then record the mercenary and `SEAT_OFFERED`.
 
-**Run**: `MercenarySpawnLoop` promotes an offered seat to `SEAT_RUNNING` once `IsSeatResearching`, then
+**Run**: `MercenarySpawnLoop` promotes an offered seat to `SEAT_RUNNING` once `HasSeatResearchStarted`
+(seat tech researching **or done**: instant research finishes between two passes and is never seen
+researching). This leans on the offer's disable → enable resetting a done tech to available, or a
+re-offered seat would start by itself; #266 saw that reset once, and #212 still has to confirm it. Then
 `RunSeat` places one soldier per game-second. `ClearSpawnArea` runs once per seat activation, sweeping
 five building classes across all nine players and removing anything within 1.5 tiles of the spawn
 point, because `xsCreateUnit` runs with collision checking off.

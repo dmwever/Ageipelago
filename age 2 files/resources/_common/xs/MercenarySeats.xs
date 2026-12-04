@@ -137,8 +137,9 @@ int ConsumedQueueSerial() {
     return (consumedQueueSerial);
 }
 
-bool IsSeatResearching(int seat = -1) {
-    return (xsGetTechState(SeatTech(seat), 1) == cTechStateResearching);
+bool HasSeatResearchStarted(int seat = -1) {
+    int techState = xsGetTechState(SeatTech(seat), 1);
+    return (techState == cTechStateResearching || techState == cTechStateDone);
 }
 
 void MarkSeatRunning(int seat = -1) {
