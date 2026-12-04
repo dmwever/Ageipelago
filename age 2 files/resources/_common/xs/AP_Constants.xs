@@ -86,6 +86,24 @@ extern const int GALLEON_EFFECT = 170;
 extern const int CARRACK_EFFECT = 911;
 extern const int FAST_FIRE_SHIP_EFFECT = 235;
 
+extern const int WARSHIPS_TECH = 34;
+extern const int WARSHIPS_LINES = 3;
+extern const int GALLEY = 539;
+extern const int WAR_GALLEY = 21;
+extern const int FIRE_GALLEY = 1103;
+extern const int FIRE_SHIP = 529;
+extern const int HULK = 2626;
+extern const int WAR_HULK = 2627;
+
+extern const int CHEMISTRY_TECH = 47;
+extern const int CHEMISTRY_UNITS = 3;
+extern const int CANNON_GALLEON_TECH = 37;
+extern const int HAND_CANNONEER_TECH = 85;
+extern const int BOMBARD_CANNON_TECH = 188;
+extern const int CANNON_GALLEON_EFFECT = 173;
+extern const int HAND_CANNONEER_EFFECT = 174;
+extern const int BOMBARD_CANNON_EFFECT = 172;
+
 /* Techsanity */
 
 extern const int TECHSANITY_NONE = 0;

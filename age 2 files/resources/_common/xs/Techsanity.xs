@@ -13,6 +13,11 @@ bool techsanityReady = false;
 
 int techVanillaAge = 0;
 
+int warshipsLineDone = -1;
+
+int chemistryUnitDone = -1;
+vector chemistryTech = cInvalidVector;
+
 vector getTech(int i = -1) {
     return (xsArrayGetVector(techArray, i));
 }
@@ -56,6 +61,14 @@ void addTech(int itemId = -1, int id = -1, int effectId = -1, int civ = -1,
 
 bool isHeavyWarships(vector tech = cInvalidVector) {
     return (structGetInt(tech, "id") == HEAVY_WARSHIPS_TECH);
+}
+
+bool isWarships(vector tech = cInvalidVector) {
+    return (structGetInt(tech, "id") == WARSHIPS_TECH);
+}
+
+bool isChemistry(vector tech = cInvalidVector) {
+    return (structGetInt(tech, "id") == CHEMISTRY_TECH);
 }
 
 bool hasNoEffect(vector tech = cInvalidVector) {
@@ -206,6 +219,78 @@ void applyViaShadow(vector tech = cInvalidVector) {
     applyShadowEffect(structGetInt(tech, "effectId"));
 }
 
+int warshipsFrom(int line = -1) {
+    if (line == 0) {
+        return (GALLEY);
+    }
+    if (line == 1) {
+        return (FIRE_GALLEY);
+    }
+    return (HULK);
+}
+
+int warshipsTo(int line = -1) {
+    if (line == 0) {
+        return (WAR_GALLEY);
+    }
+    if (line == 1) {
+        return (FIRE_SHIP);
+    }
+    return (WAR_HULK);
+}
+
+bool applyWarshipsLines() {
+    bool allDone = true;
+    for (line = 0; < WARSHIPS_LINES) {
+        if (xsArrayGetBool(warshipsLineDone, line)) {
+            continue;
+        }
+        if (IsUnitRowLocked(warshipsTo(line))) {
+            allDone = false;
+            continue;
+        }
+        xsEffectAmount(cUpgradeUnit, warshipsFrom(line), warshipsTo(line), 0.0, 1);
+        xsArraySetBool(warshipsLineDone, line, true);
+    }
+    return (allDone);
+}
+
+int chemistryUnitTech(int slot = -1) {
+    if (slot == 0) {
+        return (CANNON_GALLEON_TECH);
+    }
+    if (slot == 1) {
+        return (HAND_CANNONEER_TECH);
+    }
+    return (BOMBARD_CANNON_TECH);
+}
+
+int chemistryUnitEffect(int slot = -1) {
+    if (slot == 0) {
+        return (CANNON_GALLEON_EFFECT);
+    }
+    if (slot == 1) {
+        return (HAND_CANNONEER_EFFECT);
+    }
+    return (BOMBARD_CANNON_EFFECT);
+}
+
+void tryGiveChemistryUnits() {
+    if (chemistryTech == cInvalidVector || structGetBool(chemistryTech, "effectDone") == false) {
+        return;
+    }
+    for (slot = 0; < CHEMISTRY_UNITS) {
+        if (xsArrayGetBool(chemistryUnitDone, slot)) {
+            continue;
+        }
+        if (xsGetTechState(chemistryUnitTech(slot), 1) != cTechStateDone) {
+            continue;
+        }
+        applyShadowEffect(chemistryUnitEffect(slot));
+        xsArraySetBool(chemistryUnitDone, slot, true);
+    }
+}
+
 void tryApplyEffect(vector tech = cInvalidVector, bool atStartup = false) {
     if (structGetBool(tech, "effectDone")) {
         return;
@@ -227,6 +312,12 @@ void tryApplyEffect(vector tech = cInvalidVector, bool atStartup = false) {
     if (deferEffect(tech)) {
         return;
     }
+    if (isWarships(tech)) {
+        if (applyWarshipsLines()) {
+            structSetBool(tech, "effectDone", true);
+        }
+        return;
+    }
     if (structGetBool(tech, "isUpgrade") && isHeavyWarships(tech) == false
      && IsUpgradeRowLocked(structGetInt(tech, "itemId"))) {
         return;
@@ -245,6 +336,12 @@ void stripTech(vector tech = cInvalidVector) {
         stripTechId(GALLEON_TECH);
         stripTechId(CARRACK_TECH);
         stripTechId(FAST_FIRE_SHIP_TECH);
+    }
+    if (isChemistry(tech)) {
+        for (slot = 0; < CHEMISTRY_UNITS) {
+            stripTechId(chemistryUnitTech(slot));
+        }
+        chemistryTech = tech;
     }
 }
 
@@ -378,6 +475,9 @@ void InitTechsanityStructs() {
 
     techByItem = xsArrayCreateVector(TECH_CAPACITY, cInvalidVector, "ts-by-item");
     chainOrder = xsArrayCreateVector(1, cInvalidVector, "ts-chain-order");
+
+    warshipsLineDone = xsArrayCreateBool(WARSHIPS_LINES, false, "ts-warships-lines");
+    chemistryUnitDone = xsArrayCreateBool(CHEMISTRY_UNITS, false, "ts-chemistry-units");
 }
 
 void InitTechsanity() {
@@ -422,6 +522,7 @@ rule TechsanityUpdate
     if (techsanityReady == false) {
         return;
     }
+    tryGiveChemistryUnits();
 
     float researched = xsPlayerAttribute(1, cAttributeResearchCount);
     if (researched <= techResearchCount) {
