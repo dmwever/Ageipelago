@@ -247,7 +247,8 @@ void setObjectDisable(int objectId = -1, float disableFlag = 1.0, bool enable = 
 void setUnitDisable(vector unit = cInvalidVector, float disableFlag = 1.0) {
     bool enable = false;
     if (disableFlag == 0.0 && structGetInt(unit, "tier") == 0
-        && ageReached(structGetInt(unit, "age")) && structGetBool(unit, "trainable")) {
+        && ageReached(structGetInt(unit, "age")) && structGetBool(unit, "trainable")
+        && structGetInt(unit, "upgradeItemId") < 0) {
         enable = true;
     }
     setObjectDisable(structGetInt(unit, "typeId"), disableFlag, enable);
@@ -406,6 +407,18 @@ void refreshUnitLocks() {
             TryActivateUpgrade(structGetInt(unit, "upgradeItemId"));
         }
     }
+}
+
+bool IsUnitRowLocked(int typeId = -1) {
+    if (unitsanityReady == false) {
+        return (false);
+    }
+    int index = findUnit(typeId);
+    if (index < 0) {
+        return (false);
+    }
+    vector unit = getUnit(index);
+    return (structGetBool(unit, "trainable") && structGetBool(unit, "locked"));
 }
 
 bool IsUpgradeRowLocked(int upgradeItemId = -1) {
