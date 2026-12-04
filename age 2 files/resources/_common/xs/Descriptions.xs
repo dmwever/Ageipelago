@@ -35,14 +35,21 @@ bool ShouldDecorateLocation(vector location = cInvalidVector) {
     return (structGetInt(location, "classification") != LOCATION_CLASS_UNSCOUTED);
 }
 
-string checkedSegment(vector location = cInvalidVector) {
+string CheckedSegment(vector location = cInvalidVector, string name = "") {
+    string text = name;
     if (structGetBool(location, "scenarioComplete")
      || structGetBool(location, "serverComplete")) {
-        return (checkedMark() + "<GREEN>Checked<DEFAULT>");
+        if (text == "") {
+            text = "Checked";
+        }
+        return (checkedMark() + "<GREEN>" + text + "<DEFAULT>");
+    }
+    if (text == "") {
+        text = "Unchecked";
     }
     return (uncheckedMark()
           + classificationTag(structGetInt(location, "classification"))
-          + "Unchecked<DEFAULT>");
+          + text + "<DEFAULT>");
 }
 
 string effectSegment(bool unlocked = false, bool isActive = false) {
@@ -56,17 +63,11 @@ string effectSegment(bool unlocked = false, bool isActive = false) {
 }
 
 string CheckedStatusText(vector location = cInvalidVector, int tooltipId = -1) {
-    return (checkedSegment(location) + "\n" + xsGetString(tooltipId));
+    return (CheckedSegment(location) + "\n" + xsGetString(tooltipId));
 }
 
 string TechTooltipText(int tooltipId = -1) {
     return (strReplace(xsGetString(tooltipId), " (<cost>)\n", "\n(<cost>)\n", 1));
-}
-
-string EffectStatusText(vector location = cInvalidVector, int tooltipId = -1,
-                        bool unlocked = false, bool isActive = false) {
-    return (checkedSegment(location) + " - " + effectSegment(unlocked, isActive)
-          + "\n" + TechTooltipText(tooltipId));
 }
 
 void RefreshDescriptions() {

@@ -62,6 +62,9 @@ extern const int AP_TRAP_ITEM_MAX        = 5100;
 
 extern const int TECH_CAPACITY = 400;
 extern const int TECH_ITEM_OFFSET = 3600;
+/* A tooltipId less this is the object's name string id (GameStrings.extended_tooltip_id). */
+extern const int EXTENDED_TOOLTIP_OFFSET = 21000;
+extern const int MAX_UNIT_TIER = 4;
 
 extern const int AP_UNIT_ITEM_OFFSET = 300;
 extern const int UNIT_ITEM_SPAN = 500;   /* 300-799: lines, upgrades, building units, professions */

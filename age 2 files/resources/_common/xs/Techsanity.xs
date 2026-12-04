@@ -5,6 +5,8 @@ int techCount = 0;
 
 int techByItem = -1;
 
+int chainOrder = -1;
+
 float techResearchCount = 0.0;
 
 bool techsanityReady = false;
@@ -63,6 +65,28 @@ bool hasNoEffect(vector tech = cInvalidVector) {
     return (structGetInt(tech, "effectId") < 0);
 }
 
+void collectChain(vector tech = cInvalidVector) {
+    int size = xsArrayGetSize(chainOrder);
+    for (i = 0; < techCount) {
+        if (size == 0 && structGetInt(getTech(i), "id") == structGetInt(tech, "prerequisiteId")) {
+            collectChain(getTech(i));
+            return;
+        }
+    }
+    xsArrayResizeVector(chainOrder, size + 1);
+    xsArraySetVector(chainOrder, size, tech);
+    for (i = 0; < techCount) {
+        if (structGetInt(getTech(i), "prerequisiteId") == structGetInt(tech, "id")) {
+            collectChain(getTech(i));
+        }
+    }
+}
+
+bool civCanResearch(vector tech = cInvalidVector) {
+    int c = structGetInt(tech, "civ");
+    return (c == -1 || c == xsGetPlayerCivilization(1));
+}
+
 void RefreshTechStatusLine(vector location = cInvalidVector) {
     if (location == cInvalidVector) {
         return;
@@ -75,26 +99,43 @@ void RefreshTechStatusLine(vector location = cInvalidVector) {
     if (tech == cInvalidVector) {
         return;
     }
-    int tooltipId = structGetInt(tech, "tooltipId");
-    if (tooltipId < 0) {
-        return;
-    }
-    if (ShouldDecorateLocation(location) == false) {
-        if (structGetBool(tech, "hasStatusLine")) {
-            xsSetTechDescription(structGetInt(tech, "id"), 1, TechTooltipText(tooltipId));
-            structSetBool(tech, "hasStatusLine", false);
+    xsArrayResizeVector(chainOrder, 0);
+    collectChain(tech);
+    int count = xsArrayGetSize(chainOrder);
+    string rows = "";
+    for (q = 0; < count) {
+        vector member = xsArrayGetVector(chainOrder, q);
+        vector memberLocation = FindLocationById(structGetInt(member, "itemId"));
+        if (structGetBool(member, "isLocation") == false
+         || ShouldDecorateLocation(memberLocation) == false) {
+            continue;
         }
-        return;
+        string name = "";
+        if (count > 1) {
+            if (civCanResearch(member) == false && (AP_TS_UNIQUES != UNIQUES_SHUFFLED_EVERYWHERE
+             || structGetBool(member, "isUnique") == false)) {
+                continue;
+            }
+            name = xsGetString(structGetInt(member, "tooltipId") - EXTENDED_TOOLTIP_OFFSET);
+        }
+        bool isActive = structGetBool(member, "effectDone") || hasNoEffect(member);
+        rows = rows + CheckedSegment(memberLocation, name) + " - "
+             + effectSegment(structGetBool(member, "hasItem"), isActive) + "\n";
     }
-    bool isActive = structGetBool(tech, "effectDone") || hasNoEffect(tech);
-    xsSetTechDescription(structGetInt(tech, "id"), 1,
-        EffectStatusText(location, tooltipId, structGetBool(tech, "hasItem"), isActive));
-    structSetBool(tech, "hasStatusLine", true);
-}
-
-bool civCanResearch(vector tech = cInvalidVector) {
-    int c = structGetInt(tech, "civ");
-    return (c == -1 || c == xsGetPlayerCivilization(1));
+    for (q = 0; < count) {
+        vector target = xsArrayGetVector(chainOrder, q);
+        int tooltipId = structGetInt(target, "tooltipId");
+        if (tooltipId < 0) {
+            continue;
+        }
+        if (rows != "") {
+            xsSetTechDescription(structGetInt(target, "id"), 1, rows + TechTooltipText(tooltipId));
+            structSetBool(target, "hasStatusLine", true);
+        } else if (structGetBool(target, "hasStatusLine")) {
+            xsSetTechDescription(structGetInt(target, "id"), 1, TechTooltipText(tooltipId));
+            structSetBool(target, "hasStatusLine", false);
+        }
+    }
 }
 
 bool grantedByVanilla(vector tech = cInvalidVector) {
@@ -336,6 +377,7 @@ void InitTechsanityStructs() {
     techArray = xsArrayCreateVector(TECH_CAPACITY, cInvalidVector, "ts-techs");
 
     techByItem = xsArrayCreateVector(TECH_CAPACITY, cInvalidVector, "ts-by-item");
+    chainOrder = xsArrayCreateVector(1, cInvalidVector, "ts-chain-order");
 }
 
 void InitTechsanity() {
