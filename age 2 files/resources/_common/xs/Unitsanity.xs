@@ -285,20 +285,37 @@ string professionIcon(int itemId = -1, string held = "", string missing = "") {
 }
 
 void writeUnitStatusLine(vector unit = cInvalidVector, vector location = cInvalidVector) {
-    int tooltipId = structGetInt(unit, "tooltipId");
-    if (tooltipId < 0) {
-        return;
+    int lineId = -1;
+    if (structGetBool(unit, "cavemanExempt") == false) {
+        lineId = structGetInt(unit, "lineId");
     }
-    string vanilla = xsGetString(tooltipId);
-    if (vanilla == "") {
-        return;
-    }
-    int typeId = structGetInt(unit, "typeId");
-    if (ShouldDecorateLocation(location) == false) {
-        if (structGetBool(unit, "hasStatusLine")) {
-            xsSetObjectDescription(1, typeId, vanilla);
-            structSetBool(unit, "hasStatusLine", false);
+    string rows = "";
+    string vanilla = "";
+    for (tier = 0; <= MAX_UNIT_TIER) {
+        for (j = 0; < unitTableCount) {
+            vector member = getUnit(j);
+            if (structGetInt(member, "tier") != tier) {
+                continue;
+            }
+            if (member != unit && (lineId < 0 || structGetInt(member, "lineId") != lineId)) {
+                continue;
+            }
+            int tooltipId = structGetInt(member, "tooltipId");
+            if (vanilla == "" && tooltipId >= 0) {
+                vanilla = xsGetString(tooltipId);
+            }
+            vector memberLocation = FindLocationById(structGetInt(member, "locationId"));
+            if (ShouldDecorateLocation(memberLocation) == false) {
+                continue;
+            }
+            string name = "";
+            if (lineId >= 0) {
+                name = xsGetString(tooltipId - EXTENDED_TOOLTIP_OFFSET);
+            }
+            rows = rows + CheckedSegment(memberLocation, name) + "\n";
         }
+    }
+    if (vanilla == "") {
         return;
     }
     string banner = "";
@@ -306,8 +323,20 @@ void writeUnitStatusLine(vector unit = cInvalidVector, vector location = cInvali
         && structGetInt(unit, "tier") == 0) {
         banner = ProfessionRow();
     }
-    xsSetObjectDescription(1, typeId, CheckedStatusText(location, tooltipId) + banner);
-    structSetBool(unit, "hasStatusLine", true);
+    for (j = 0; < unitTableCount) {
+        vector target = getUnit(j);
+        if (target != unit && (lineId < 0 || structGetInt(target, "lineId") != lineId)) {
+            continue;
+        }
+        if (rows != "") {
+            xsSetObjectDescription(1, structGetInt(target, "typeId"), rows + vanilla + banner);
+            structSetBool(target, "hasStatusLine", true);
+        } else if (structGetBool(target, "hasStatusLine")) {
+            xsSetObjectDescription(1, structGetInt(target, "typeId"),
+                                   xsGetString(structGetInt(target, "tooltipId")));
+            structSetBool(target, "hasStatusLine", false);
+        }
+    }
 }
 
 void RefreshUnitStatusLine(vector location = cInvalidVector) {
