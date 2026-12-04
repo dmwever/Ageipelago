@@ -17,5 +17,5 @@
 990017 "Chinese Engineers\nVillager (Male) ×1, Villager (Female) ×5, Battering Ram ×1, Rocket Cart ×1"
 990018 "Bombard Cannons\nBombard Cannon ×6"
 990019 "Hermit Monks\nMonk ×1, Elite Leitis ×10"
-990020 "Subotai's Army\nSubotai ×1, Khan ×5, Saboteur ×5"
+990020 "Subotai's Army\nSubotai ×1, Hunting Wolf ×2, Khan ×5, Saboteur ×5"
 990021 "Kereyid Tribe\nCavalry Archer ×8, Monk ×2"
