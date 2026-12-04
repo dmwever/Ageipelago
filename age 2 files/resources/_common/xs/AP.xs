@@ -162,6 +162,9 @@ void AP_Read()
         xsCloseFile();
         return;
     }
+    if (clientElsewhere == 1) {
+        xsChatData("<GREEN>Client Connected!");
+    }
     clientElsewhere = 0;
 
     int items = xsReadInt();

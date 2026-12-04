@@ -2,7 +2,8 @@
 
 ## Setup
 
-Do this once per seed, in this order.
+Do this in this order. The client remembers the folder from step 3, so a later seed starts at
+step 4.
 
 1. **Install the Ageipelago files** into your Age of Empires II: DE user folder — the one at
    `C:\Users\<you>\Games\Age of Empires 2 DE\<a long string of numbers>\`. You should end up with a
@@ -11,10 +12,14 @@ Do this once per seed, in this order.
 2. **Enable the Ageipelago mod** in the game's Mod Centre, under Local. It carries the names and
    pictures for the mercenary buttons in the pavilion. Without it those buttons still work but
    come up blank, so an unnamed mercenary is the symptom to look for rather than an error.
-3. **Start the Age of Empires II: DE client** from the Archipelago launcher and connect to your
-   multiworld.
-4. **`/set_user_folder`** — pick the `<long string of numbers>` folder. Not `resources`, not
-   `profile`, the one above both.
+3. **Start the Age of Empires II: DE client** from the Archipelago launcher and set your user
+   folder. The first time, the client opens a folder picker for you. Otherwise run
+   **`/set_user_folder`**: either type the folder after it, quotes optional:
+   `/set_user_folder C:\Users\<you>\Games\Age of Empires 2 DE\<long string of numbers>`, or run
+   `/set_user_folder` on its own to pick the folder in a window. It is the `<long string of numbers>`
+   folder: not `resources`, not `profile`, the one that contains `profile`. The client saves it, so
+   this is once per machine, not once per seed.
+4. **Connect to your multiworld.**
 5. **`/install`** — this sets your install up for *this* seed. It prints each file it wrote and
    finishes with `Installed slot <n>, seed tag <tag>.`
 6. **Play the campaign named with your own name and seed tag**, e.g.
@@ -51,9 +56,14 @@ catches the mismatch.
 
 | Message | What it means |
 |---|---|
-| `Set your Age2 user folder first with /set_user_folder.` | Step 4 has not been done |
+| `No Age2 user folder is set yet. Run /set_user_folder to choose it; ...` | Step 3 has not been done. The client stays connected and starts talking to the game once you run `/set_user_folder` |
+| `Your saved Age2 user folder <folder> does not exist.` or `... has no profile folder inside it.` | The folder saved in step 3 was moved, renamed or is the wrong one. Run `/set_user_folder` again |
+| `<folder> has no profile folder inside it. ... Your user folder was not changed.` | `/set_user_folder` was given the wrong folder. Pick the one that contains `profile`; the previous folder is kept |
+| `<folder> does not exist.` or `<folder> is not an absolute path.`, then `Your user folder was not changed.` | The typed path has a typo or does not start at the drive (`C:\...`). The previous folder is kept |
+| `Set your Age2 user folder first with /set_user_folder.` | `/install` needs the folder from step 3 |
+| `The Age2 profile folder <folder> is gone, so the client cannot talk to the game. ...` | The `profile` folder was moved, renamed or deleted while the client was running. Run `/set_user_folder` again |
 | `Connect to your multiworld first, so the install knows your seed and slot.` | `/install` needs your slot number and seed name, which only arrive once connected |
-| `Could not find AP_Joan_1.aoe2scenario, ... in ...` | Step 1 is missing or the folder from step 4 is wrong |
+| `Could not find AP_Joan_1.aoe2scenario, ... in ...` | Step 1 is missing or the folder from step 3 is wrong |
 | `This seed was generated with Age2 X but this client is Y.` followed by `Nothing was written.` | Your apworld and the seed disagree. Update the apworld or regenerate the seed; nothing was changed |
 | `This slot has no campaigns to install.` | Your yaml enabled no campaigns |
 | `Your name "<name>" contains characters that cannot be used in a file name.` | Harmless. Your campaigns are installed under the cleaned-up name the message gives, so look for that one in the campaign list |
