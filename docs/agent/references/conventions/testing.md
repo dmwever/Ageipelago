@@ -7,14 +7,9 @@ python -m pytest worlds/age2de/test
 AGEIPELAGO_PATH=/path/to/Ageipelago python -m pytest worlds/age2de/test
 ```
 
-**Set `AGEIPELAGO_PATH`** to the Ageipelago checkout. **Five** test files reach across to it and are
-wrapped in `skipUnless`, so without it they pass by not running: `test_branching_install.py`,
-`test_campaign_bundle.py`, `test_ping_packet.py`, `test_unit_data.py`, `test_world_version.py`.
-
-Each defaults to a hardcoded path from the original author's machine
-(`C:/Users/dmwev/Documents/GitHub/Ageipelago`), so **on that machine they run whether or not the
-variable is set** — which is exactly why the gap stays invisible there and the suite goes quiet
-everywhere else.
+**Set `AGEIPELAGO_PATH`** to the Ageipelago checkout. **Three** test files reach across to it and are
+wrapped in `skipUnless`, so without it they pass by not running: `test_checked_triggers_clear.py`,
+`test_locked_scenario_refusal.py`, `test_status_row_names.py`.
 
 ## Two base classes
 

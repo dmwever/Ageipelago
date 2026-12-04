@@ -285,9 +285,9 @@ string professionIcon(int itemId = -1, string held = "", string missing = "") {
     return (materialIcon(missing));
 }
 
-void writeUnitStatusLine(vector unit = cInvalidVector, vector location = cInvalidVector) {
+void writeUnitStatusLine(vector unit = cInvalidVector) {
     int lineId = -1;
-    if (structGetBool(unit, "cavemanExempt") == false) {
+    if (AP_US_MODE == UNITSANITY_ALL && structGetBool(unit, "cavemanExempt") == false) {
         lineId = structGetInt(unit, "lineId");
     }
     string rows = "";
@@ -345,14 +345,13 @@ void RefreshUnitStatusLine(vector location = cInvalidVector) {
         return;
     }
     int locationId = structGetInt(location, "id");
-    vector resolved = FindLocationById(locationId);
-    if (resolved == cInvalidVector) {
+    if (FindLocationById(locationId) == cInvalidVector) {
         return;
     }
     for (j = 0; < unitTableCount) {
         vector unit = getUnit(j);
         if (structGetInt(unit, "locationId") == locationId) {
-            writeUnitStatusLine(unit, resolved);
+            writeUnitStatusLine(unit);
         }
     }
 }
