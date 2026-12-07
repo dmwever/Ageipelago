@@ -6,6 +6,7 @@ int techCount = 0;
 int techByItem = -1;
 
 int chainOrder = -1;
+int chainCount = 0;
 
 float techResearchCount = 0.0;
 
@@ -79,15 +80,17 @@ bool hasNoEffect(vector tech = cInvalidVector) {
 }
 
 void collectChain(vector tech = cInvalidVector) {
-    int size = xsArrayGetSize(chainOrder);
     for (i = 0; < techCount) {
-        if (size == 0 && structGetInt(getTech(i), "id") == structGetInt(tech, "prerequisiteId")) {
+        if (chainCount == 0 && structGetInt(getTech(i), "id") == structGetInt(tech, "prerequisiteId")) {
             collectChain(getTech(i));
             return;
         }
     }
-    xsArrayResizeVector(chainOrder, size + 1);
-    xsArraySetVector(chainOrder, size, tech);
+    if (chainCount >= TECH_CAPACITY) {
+        return;
+    }
+    xsArraySetVector(chainOrder, chainCount, tech);
+    chainCount = chainCount + 1;
     for (i = 0; < techCount) {
         if (structGetInt(getTech(i), "prerequisiteId") == structGetInt(tech, "id")) {
             collectChain(getTech(i));
@@ -112,9 +115,9 @@ void RefreshTechStatusLine(vector location = cInvalidVector) {
     if (tech == cInvalidVector) {
         return;
     }
-    xsArrayResizeVector(chainOrder, 0);
+    chainCount = 0;
     collectChain(tech);
-    int count = xsArrayGetSize(chainOrder);
+    int count = chainCount;
     string rows = "";
     for (q = 0; < count) {
         vector member = xsArrayGetVector(chainOrder, q);
@@ -474,7 +477,7 @@ void InitTechsanityStructs() {
     techArray = xsArrayCreateVector(TECH_CAPACITY, cInvalidVector, "ts-techs");
 
     techByItem = xsArrayCreateVector(TECH_CAPACITY, cInvalidVector, "ts-by-item");
-    chainOrder = xsArrayCreateVector(1, cInvalidVector, "ts-chain-order");
+    chainOrder = xsArrayCreateVector(TECH_CAPACITY, cInvalidVector, "ts-chain-order");
 
     warshipsLineDone = xsArrayCreateBool(WARSHIPS_LINES, false, "ts-warships-lines");
     chemistryUnitDone = xsArrayCreateBool(CHEMISTRY_UNITS, false, "ts-chemistry-units");

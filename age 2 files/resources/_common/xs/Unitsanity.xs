@@ -195,19 +195,18 @@ int canonicalTypeOf(int typeId = -1) {
     return (canonical);
 }
 
-float baseStandingGraphic(int typeId = -1) {
-    return (xsGetObjectAttribute(0, typeId, cStandingGraphic, 0));
+int bakedNameId(vector row = cInvalidVector) {
+    return (structGetInt(row, "tooltipId") - EXTENDED_TOOLTIP_OFFSET);
 }
 
-int lineTypeWithStandingGraphic(int lineId = -1, float standingGraphic = -1.0) {
+int lineTypeWithNameId(int lineId = -1, float nameId = -1.0) {
     for (j = 0; < unitTableCount) {
         vector row = getUnit(j);
         if (structGetInt(row, "lineId") != lineId) {
             continue;
         }
-        int typeId = structGetInt(row, "typeId");
-        if (baseStandingGraphic(typeId) == standingGraphic) {
-            return (typeId);
+        if (nameId == bakedNameId(row)) {
+            return (structGetInt(row, "typeId"));
         }
     }
     return (-1);
@@ -222,15 +221,16 @@ int resolvedTypeOf(int unitId = -1) {
     if (index < 0) {
         return (copyId);
     }
-    int lineId = structGetInt(getUnit(index), "lineId");
+    vector row = getUnit(index);
+    int lineId = structGetInt(row, "lineId");
     if (lineId < 0) {
         return (copyId);
     }
-    float standingGraphic = xsGetUnitAttribute(unitId, cStandingGraphic, 0);
-    if (standingGraphic == baseStandingGraphic(copyId)) {
+    float nameId = xsGetUnitAttribute(unitId, cNameId, 0);
+    if (nameId == bakedNameId(row)) {
         return (copyId);
     }
-    int matched = lineTypeWithStandingGraphic(lineId, standingGraphic);
+    int matched = lineTypeWithNameId(lineId, nameId);
     if (matched < 0) {
         return (copyId);
     }
