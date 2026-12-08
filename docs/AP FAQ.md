@@ -242,10 +242,6 @@ trade carts or trade cogs; those fall under Partner Trade.
 ### Genghis Khan 1: Crucible
 - Recruiting a tribe sends its check, but its units only join you if you hold its item ("Genghis Khan,
   Crucible: Kereyid Tribe"). The Uighurs' also give the player Chemistry with the Uighur Tribe item.
-- **Monk:** the player's monks come from the Kereyids (Blue), with the Kereyid Tribe item. In caveman mode you
-  also need the Monk item. Logic expects a monk for the relics, for recruiting the Ungirrads and for
-  victory.
-- In caveman mode, logic expects the Kereyid Tribe before the Uighurs, because the Kereyids slay Ornlu.
 - With Scenario Branching: All, "Recruit the Tayichi'uds" and "Recruit the Naiman" can't come from the
   same run: each tribe demands the other's destruction.
 
