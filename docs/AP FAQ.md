@@ -242,18 +242,18 @@ trade carts or trade cogs; those fall under Partner Trade.
 ### Genghis Khan 1: Crucible
 - Recruiting a tribe sends its check, but its units only join you if you hold its item ("Genghis Khan,
   Crucible: Kereyid Tribe"). The Uighurs' also give the player Chemistry with the Uighur Tribe item.
-- With Scenario Branching: All, "Recruit the Tayichi'uds" and "Recruit the Naiman" can't come from the
+- With Scenario Branching: All, "Recruit the Tayichi'uds" (Purple) and "Recruit the Naiman" (Green) can't come from the
   same run: each tribe demands the other's destruction.
 
 ### Genghis Khan 2: A Life of Revenge
-- The Tayichi'ud village requires the "Genghis Khan, A Life of Revenge: Tayichi'ud Base" item.
+- The Tayichi'ud (Purple) village requires the "Genghis Khan, A Life of Revenge: Tayichi'ud Base" item.
 
 ### Genghis Khan 3: Into China
 - The Transport Ship, the Engineers and the Bombard Cannons each only join you with their respective item:
 e.g. "Genghis Khan, Into China: Transport Ship".
 
 ### Genghis Khan 4: The Horde Rides West
-- The Kipchaks' camp only becomes yours with "Genghis Khan, The Horde Rides West: Kipchak Camp".
+- The Kipchaks' (Green) camp only becomes yours with "Genghis Khan, The Horde Rides West: Kipchak Camp".
 
 ### Genghis Khan 5: The Promise
 - The monk, Leitis and Monastery require the "Genghis Khan, The Promise: Hermit Monks" item.
