@@ -194,7 +194,8 @@ trade carts or trade cogs; those fall under Partner Trade.
 
 - "Attila's Camp" and "Bleda's Camp" items must be found before the player can receive their respective camp after beating/blowing off Bleda.
 - Attila's Camp is not given when the player receives Bleda's Camp.
-- 10 horses can be brought to the Scythian flags even if defeated or an enemy. (As of 0.1.1, the scythian flags might not be accessible until after the cmap is received. This is a buge that will be fixed next update.)
+- 10 horses can be brought to the Scythian flags even if defeated or an enemy.
+- "Capture Bleda's Horses" needs the Bleda's Camp item. The other herds don't.
 - Roman Villagers and the Scythian Mangudai are now mercenary items that need to be unlocked.
 
 ### Attila 2: The Great Ride
@@ -212,7 +213,7 @@ trade carts or trade cogs; those fall under Partner Trade.
 
 - The player may build a Castle in Burugndy's base at any time for a check, even after Burgundy is defeated (UNIMPLEMENTED)
 
-### Attila 6: the Fall of Rome
+### Attila 6: The Fall of Rome
 
 - Defeating a player also gives checks for each wonder they would have otherwise built. In theory, defeating Purple before they placed either wonder gives three checks.
 
@@ -230,8 +231,36 @@ trade carts or trade cogs; those fall under Partner Trade.
 - To unlock Orleans, the player needs "Joan of Arc, The Maid of Orleans: Orleans". Bring Joan of Arc outside the main gate by the bridge to receive the city.
 
 ### Joan of Arc 3: The Cleansing of the Loire
-- To cross the river, the player needs either the Dock item and houses or "Joan of Arc, The Cleansing of the Loire: Transport Ships". If you have a dock, you can build your own transports, buddy!
+- To cross the river, the player needs either the Dock item and houses or "Joan of Arc, The Cleansing of the Loire: Transport Ships".
 
-### Joan of Arc 5:
+### Joan of Arc 5: The Siege of Paris
 - Each refugee has its own item and location. To receive a refugee, it needs to be visible and the player needs to have that refugee's item.
 - You can build some stuff because I am lazy. Have fun.
+
+## Genghis Khan
+
+### Genghis Khan 1: Crucible
+- Recruiting a tribe sends its check, but its units only join you if you hold its item ("Genghis Khan,
+  Crucible: Kereyid Tribe"). The Uighurs' also give the player Chemistry with the Uighur Tribe item.
+- **Monk:** the player's monks come from the Kereyids (Blue), with the Kereyid Tribe item. In caveman mode you
+  also need the Monk item. Logic expects a monk for the relics, for recruiting the Ungirrads and for
+  victory.
+- In caveman mode, logic expects the Kereyid Tribe before the Uighurs, because the Kereyids slay Ornlu.
+- With Scenario Branching: All, "Recruit the Tayichi'uds" and "Recruit the Naiman" can't come from the
+  same run: each tribe demands the other's destruction.
+
+### Genghis Khan 2: A Life of Revenge
+- The Tayichi'ud village requires the "Genghis Khan, A Life of Revenge: Tayichi'ud Base" item.
+
+### Genghis Khan 3: Into China
+- The Transport Ship, the Engineers and the Bombard Cannons each only join you with their respective item:
+e.g. "Genghis Khan, Into China: Transport Ship".
+
+### Genghis Khan 4: The Horde Rides West
+- The Kipchaks' camp only becomes yours with "Genghis Khan, The Horde Rides West: Kipchak Camp".
+
+### Genghis Khan 5: The Promise\
+- The monk, Leitis and Monastery require the "Genghis Khan, The Promise: Hermit Monks" item.
+
+### Genghis Khan 6: Pax Mongolica
+- "Subotai Arrives" is sent when Subotai's timer ends or Hungary (Purple) is defeated.
