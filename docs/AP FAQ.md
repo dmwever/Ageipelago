@@ -102,6 +102,54 @@ install the Ageipelago files again.
 | `These scenarios belong to a different seed or player slot.` | You are playing another seed's campaign. Launch the one matching your tag |
 | `AP Client disconnected.` | The client stopped pinging. Locations and items will not move until it is back |
 
+## Universal Tracker
+
+Universal Tracker (UT) shows which of your locations are in logic right now.
+
+### Setting it up
+
+Put your yaml in Archipelago's `Players` folder, then connect UT to your slot. UT rebuilds your
+world from that yaml, so with no yaml there it shows an empty tracker page.
+
+### Asking why: `/explain`
+
+Type these in UT. Ageipelago answers them itself. A location name may be a little off, but not
+too far: a name it cannot match goes on to UT's own `/explain`, and a name after a scope that
+matches nothing answers `No location here matches "<name>".`
+
+1. **`/explain <location>`** — what a location needs, and how far each scenario is from it.
+   In a seed with building locations, `/explain Build Watch Tower` starts
+   `Build Watch Tower -> True` (or `False`), then lists each way to build one and where every
+   scenario in your seed stands on it. A scenario's own location goes straight to that
+   scenario: `/explain The Scourge of God: Victory`.
+2. **`/explain <scope> <location>`** — the same, for one campaign or one scenario. A scope is a
+   campaign's full name or first word (`Attila the Hun`, `Attila`), or a scenario's name or the
+   campaign's first word and the chapter (`The Great Ride`, `Attila 2`). Inside a scenario its
+   own locations need no prefix: `/explain Attila 1 Victory` starts
+   `Victory in The Scourge of God (Attila the Hun 1)`. `/explain Attila Build Watch Tower` starts
+   `Build Watch Tower in Attila the Hun` and walks each chapter. A scope your seed left out says
+   so: in a seed with Attila the Hun but without its second scenario,
+   `/explain Attila 2 Victory` answers `The Great Ride isn't in this seed.`; in a seed without
+   Attila the Hun at all it answers `Attila the Hun isn't in this seed.`
+3. **`/explain [scope] easy wood|food|gold|stone`** — whether you have an easy source of that
+   resource (adding `source` at the end also works). `/explain easy wood` lists
+   `Easy Wood Source`, then each campaign's item and every chapter, `True` where it has one.
+   With a scenario scope it goes straight to that scenario: `/explain Joan 2 easy food`.
+4. **`/explain Complete <scenario>`** — why the next scenario is or is not open yet:
+   `/explain Complete The Scourge of God`. See *The next scenario* below for what it answers.
+5. **`/explain_more N`** — opens the part of the last answer marked `[/explain_more N]`. If
+   `/explain Attila 1 Victory` shows a line ending `[/explain_more 1]`, `/explain_more 1`
+   breaks that line down. `/explain_more` with no number lists every marker the last answer had.
+
+### The next scenario
+
+A scenario's locations come into logic only once the scenario before it is **won in game**, on
+top of whatever item opens it. A checked Victory location does not count, such as Victory being released via collect.
+
+`/explain Complete <scenario>` shows where the sceanrio stands.
+
+This works unless UT's `enforce_deferred_connections` setting is `off`.
+
 ## Global
 
 - Victory must be received at the AP Victory Pavilion, which can be researched once that mission's vanilla-equivalent task has been achieved.
