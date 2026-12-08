@@ -156,6 +156,38 @@ This works unless UT's `enforce_deferred_connections` setting is `off`.
 - Many triggers contain an extra condition that requires their AP item to be found. for example, Bleda's camp, normally unlocked when beating Bleda, now addiitonally requires the Bleda's Camp item. Items can be received after meeting all other conditions.
 - Most units that can be found in a map now have items. These items unlock those units in their native scenario, and eventually will be able to be spwaned in in any scenario once.
 
+### Techs
+
+- **Tech Behavior: Instant.** A shuffled generic tech applies the moment its item arrives, for free,
+  whatever comes before it in its chain and even if your civilization's tech tree lacks it. So
+  Franks can end up with Bracer. The tech's own research still sends its check.
+- **Unit-line upgrades are always Must Research**, whatever Tech Behavior says.
+- **Spies/Treason** in the future, there will be a special carve-out for spies/treason. there is always
+a possiblity of early spies on an instant seed.
+
+### Unit items
+
+- **Upgrade tokens** (Unitsanity Items: Upgrades). Items such as Shield, Sword, Horse and Bow are
+  equipment. A unit can be trained once you hold every piece it is known for: an
+  Archer needs only a Bow, a Knight needs a Sword, a Shield and a Horse, a Man-at-Arms needs a
+  Club, a Sword and a Shield.
+- **Siegeworks** unlocks siege: battering rams, mangonels, scorpions, trebuchets and siege
+  towers all need it, on top of their own piece (Stone for mangonels and trebuchets, Bolt for
+  scorpions). Bombard cannons need Gunpowder and Cannon instead.
+
+### Economy
+
+- **Villager jobs are separate items** (Shuffle Villager: Include Professions). Gold Miner, Stone
+  Miner, Lumberjack, Farmer and the rest each unlock one job.
+- **Market Trade** counts for all resources once with a steady supply of wood to sell. It does not cover
+trade carts or trade cogs; those fall under Partner Trade.
+
+### Military
+
+- **Siege Can Counter** decides whether logic may expect mangonels, bombard cannons and rocket
+  carts to counter units other than siege. Off, they only count against siege. It does not affect
+  scorpions.
+
 ## Attila
 
 ### Attila 1: The Scourge of God
