@@ -2,6 +2,10 @@
 
 ## Setup
 
+Get everything from the latest release,
+<https://github.com/dmwever/Ageipelago/releases/latest>. It holds both the apworld
+(`age2de.apworld`) and the Ageipelago game files; always take the two from the same release.
+
 Do this in this order. The client remembers the folder from step 3, so a later seed starts at
 step 4.
 
@@ -10,8 +14,10 @@ step 4.
    `resources\_common\` containing `scenario` and `xs` folders alongside the `profile`
    folder that is already there, and a `mods\local\Ageipelago` folder beside them.
 2. **Enable the Ageipelago mod** in the game's Mod Centre, under Local. It carries the names and
-   pictures for the mercenary buttons in the pavilion. Without it those buttons still work but
-   come up blank, so an unnamed mercenary is the symptom to look for rather than an error.
+   pictures for the mercenary buttons in the pavilion. **Restart the game after enabling it**: it
+   only loads the mod's names at start-up. Without the mod, or without the restart, those
+   buttons still work but come up blank, so an unnamed mercenary is the symptom to look for
+   rather than an error.
 3. **Start the Age of Empires II: DE client** from the Archipelago launcher and set your user
    folder. The first time, the client opens a folder picker for you. Otherwise run
    **`/set_user_folder`**: either type the folder after it, quotes optional:
@@ -20,8 +26,9 @@ step 4.
    folder: not `resources`, not `profile`, the one that contains `profile`. The client saves it, so
    this is once per machine, not once per seed.
 4. **Connect to your multiworld.**
-5. **`/install`** — this sets your install up for *this* seed. It prints each file it wrote and
-   finishes with `Installed slot <n>, seed tag <tag>.`
+5. **`/install`** — this sets your install up for *this* seed. For a new seed plain `/install`
+   is all you need. It prints each file it wrote and finishes with
+   `Installed slot <n>, seed tag <tag>.`
 6. **Play the campaign named with your own name and seed tag**, e.g.
    `AP Joan of Arc_<name>_b435aa86`. `/install` builds it from the shipped `AP_*` scenarios; opening
    one of those directly will not talk to the client.
@@ -32,9 +39,9 @@ first one's files in place.
 
 ### Updating to a newer version
 
-The game files and the apworld ship together and must come from the same release. Mixing them
-fails in odd ways, because versions in the same series can share a version number and nothing
-catches the mismatch.
+The game files and the apworld ship together and must come from the same release,
+<https://github.com/dmwever/Ageipelago/releases/latest>. Mixing them fails in odd ways, because
+versions in the same series can share a version number and nothing catches the mismatch.
 
 1. **Delete the old apworld.** Remove every `age2de.apworld` from Archipelago's `custom_worlds`
    folder, including renamed copies such as `age2de (1).apworld`. Do not just add the new one
@@ -43,14 +50,39 @@ catches the mismatch.
 3. **Close the Archipelago launcher and every client completely**, then reopen them. A running
    launcher keeps the apworld it loaded at start-up.
 4. **Install the new Ageipelago files** over the old ones, as in step 1 of Setup.
-5. **Connect and run `/install` again.** It rewrites the per-seed files using the new apworld.
+5. **Restart the game**, so it loads the new mod files.
+6. **Connect and run `/install full`.** Plain `/install` skips every campaign already installed
+   for the seed, so it would leave you playing the old release's copy. `/install full` rebuilds
+   each one with the new apworld.
+
+### Cleaning up old files
+
+Everything below is safe to delete. All paths are inside your user folder (Setup step 3).
+
+- **The old base campaigns**, from releases before `/install` (0.2.3 and earlier):
+  `resources\_common\campaign\AP Attila the Hun.aoe2campaign` and
+  `resources\_common\campaign\AP Joan of Arc.aoe2campaign`. Play the campaign `/install`
+  builds instead.
+- **Campaigns from seeds you are done with**: in `resources\_common\campaign\`, each
+  `AP <campaign>_<name>_<tag>.aoe2campaign` whose tag is not your current seed's.
+- **Game data from seeds you are done with**: in `profile\`, each `.xsdat` file whose name starts
+  with `AP` and ends in another seed's tag, such as `AP Joan of Arc_<name>_<tag>.xsdat`. With
+  these present the client may warn `Found Age2 scenarios tagged ...`. Leave the untagged ones,
+  such as `AP.xsdat`, alone.
+- **Client state from seeds you are done with**: in `APData\`, each `state_<name>_<tag>.json`
+  with another seed's tag.
+
+**Never delete the shipped `AP_*.aoe2scenario` files** in `resources\_common\scenario\` (the ones
+without a tag, such as `AP_Joan_1.aoe2scenario`). `/install` builds every campaign from them, and
+fails with `Could not find AP_Joan_1.aoe2scenario, ...` without them. If you deleted them,
+install the Ageipelago files again.
 
 ### Troubleshooting
 
 | Symptom | What to do |
 |---|---|
 | The game shows an XS error such as `ProfessionRow is not a valid operator` when a scenario starts | The game files and the apworld that ran `/install` are from different releases. Follow *Updating to a newer version* from the top |
-| The error is still there after updating | An old apworld is still being loaded. Check `custom_worlds` for any other `age2de` apworld, and `lib\worlds` for an `age2de` folder, remove it, restart the launcher and run `/install` again |
+| The error is still there after updating | An old apworld is still being loaded. Check `custom_worlds` for any other `age2de` apworld, and `lib\worlds` for an `age2de` folder, remove it, restart the launcher and run `/install full` |
 
 ### Things the client may tell you
 
@@ -67,7 +99,7 @@ catches the mismatch.
 | `This seed was generated with Age2 X but this client is Y.` followed by `Nothing was written.` | Your apworld and the seed disagree. Update the apworld or regenerate the seed; nothing was changed |
 | `This slot has no campaigns to install.` | Your yaml enabled no campaigns |
 | `Your name "<name>" contains characters that cannot be used in a file name.` | Harmless. Your campaigns are installed under the cleaned-up name the message gives, so look for that one in the campaign list |
-| `Found Age2 scenarios tagged <other>; this slot expects <mine>.` | Another seed's files are installed. Run `/install` again for the seed you actually want |
+| `Found Age2 scenarios tagged <other>; this slot expects <mine>.` | Another seed's files are installed. Connect to the seed you actually want and run `/install full`; to stop the warning, delete the other seed's files (see *Cleaning up old files*) |
 
 ### Things the game may tell you
 
