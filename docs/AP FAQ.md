@@ -259,7 +259,7 @@ e.g. "Genghis Khan, Into China: Transport Ship".
 ### Genghis Khan 4: The Horde Rides West
 - The Kipchaks' camp only becomes yours with "Genghis Khan, The Horde Rides West: Kipchak Camp".
 
-### Genghis Khan 5: The Promise\
+### Genghis Khan 5: The Promise
 - The monk, Leitis and Monastery require the "Genghis Khan, The Promise: Hermit Monks" item.
 
 ### Genghis Khan 6: Pax Mongolica
