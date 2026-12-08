@@ -2,22 +2,18 @@
 
 ## Setup
 
-Get everything from the latest release,
-<https://github.com/dmwever/Ageipelago/releases/latest>. It holds both the apworld
-(`age2de.apworld`) and the Ageipelago game files; always take the two from the same release.
-
 Do this in this order. The client remembers the folder from step 3, so a later seed starts at
 step 4.
+
+Get everything from the latest release,
+<https://github.com/dmwever/Ageipelago/releases/latest>.
 
 1. **Install the Ageipelago files** into your Age of Empires II: DE user folder — the one at
    `C:\Users\<you>\Games\Age of Empires 2 DE\<a long string of numbers>\`. You should end up with a
    `resources\_common\` containing `scenario` and `xs` folders alongside the `profile`
    folder that is already there, and a `mods\local\Ageipelago` folder beside them.
 2. **Enable the Ageipelago mod** in the game's Mod Centre, under Local. It carries the names and
-   pictures for the mercenary buttons in the pavilion. **Restart the game after enabling it**: it
-   only loads the mod's names at start-up. Without the mod, or without the restart, those
-   buttons still work but come up blank, so an unnamed mercenary is the symptom to look for
-   rather than an error.
+   pictures for the mercenary buttons in the pavilion. **Restart AoE2 after enabling it**.
 3. **Start the Age of Empires II: DE client** from the Archipelago launcher and set your user
    folder. The first time, the client opens a folder picker for you. Otherwise run
    **`/set_user_folder`**: either type the folder after it, quotes optional:
@@ -26,8 +22,7 @@ step 4.
    folder: not `resources`, not `profile`, the one that contains `profile`. The client saves it, so
    this is once per machine, not once per seed.
 4. **Connect to your multiworld.**
-5. **`/install`** — this sets your install up for *this* seed. For a new seed plain `/install`
-   is all you need. It prints each file it wrote and finishes with
+5. **`/install`** — this sets your install up for *this* seed.
    `Installed slot <n>, seed tag <tag>.`
 6. **Play the campaign named with your own name and seed tag**, e.g.
    `AP Joan of Arc_<name>_b435aa86`. `/install` builds it from the shipped `AP_*` scenarios; opening
@@ -39,10 +34,6 @@ first one's files in place.
 
 ### Updating to a newer version
 
-The game files and the apworld ship together and must come from the same release,
-<https://github.com/dmwever/Ageipelago/releases/latest>. Mixing them fails in odd ways, because
-versions in the same series can share a version number and nothing catches the mismatch.
-
 1. **Delete the old apworld.** Remove every `age2de.apworld` from Archipelago's `custom_worlds`
    folder, including renamed copies such as `age2de (1).apworld`. Do not just add the new one
    beside the old: Archipelago may keep loading the old one.
@@ -50,7 +41,7 @@ versions in the same series can share a version number and nothing catches the m
 3. **Close the Archipelago launcher and every client completely**, then reopen them. A running
    launcher keeps the apworld it loaded at start-up.
 4. **Install the new Ageipelago files** over the old ones, as in step 1 of Setup.
-5. **Restart the game**, so it loads the new mod files.
+5. **Restart AoE2**, so it loads the new mod files.
 6. **Connect and run `/install full`.** Plain `/install` skips every campaign already installed
    for the seed, so it would leave you playing the old release's copy. `/install full` rebuilds
    each one with the new apworld.
@@ -66,8 +57,8 @@ Everything below is safe to delete. All paths are inside your user folder (Setup
 - **Campaigns from seeds you are done with**: in `resources\_common\campaign\`, each
   `AP <campaign>_<name>_<tag>.aoe2campaign` whose tag is not your current seed's.
 - **Game data from seeds you are done with**: in `profile\`, each `.xsdat` file whose name starts
-  with `AP` and ends in another seed's tag, such as `AP Joan of Arc_<name>_<tag>.xsdat`. With
-  these present the client may warn `Found Age2 scenarios tagged ...`. Leave the untagged ones,
+  with `AP` and ends in another seed's tag, such as `AP Joan of Arc_<name>_<tag>.xsdat`. While
+  these are there the client warns `Found Age2 scenarios tagged ...`. Leave the untagged ones,
   such as `AP.xsdat`, alone.
 - **Client state from seeds you are done with**: in `APData\`, each `state_<name>_<tag>.json`
   with another seed's tag.
