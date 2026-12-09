@@ -103,6 +103,10 @@ void AP_Read()
     if (opened == false) {
         return;
     }
+    if (xsGetFileSize() < CLIENT_PACKET_BYTES) {
+        xsCloseFile();
+        return;
+    }
 
     // The client writes one packet, for whichever scenario it is attached to. During a
     // save/load switch that is not this one -- an expected state, not an install error -- so note

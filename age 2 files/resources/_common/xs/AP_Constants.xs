@@ -334,6 +334,9 @@ extern const int MAP_REVEALER = 837;
 
 extern const int CLASSIFICATION_ENTRY_BYTES = 8;
 
+/* AP.xsdat as the client's ping_game writes it: 13 ints. */
+extern const int CLIENT_PACKET_BYTES = 52;
+
 extern const int LOCATION_CLASS_UNSCOUTED = 0;
 extern const int LOCATION_CLASS_PROGRESSION = 1;
 extern const int LOCATION_CLASS_USEFUL = 2;
