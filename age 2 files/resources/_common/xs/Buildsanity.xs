@@ -303,6 +303,23 @@ void RefreshBuildingStatusLine(vector location = cInvalidVector) {
     structSetBool(building, "hasStatusLine", true);
 }
 
+void RefreshBuildingDescriptions() {
+    if (buildsanity == cInvalidVector) {
+        return;
+    }
+    int buildings = structGetInt(buildsanity, "buildings");
+    if (buildings < 0) {
+        return;
+    }
+    for (i = 0; < xsArrayGetSize(buildings)) {
+        vector building = xsArrayGetVector(buildings, i);
+        if (building == cInvalidVector) {
+            continue;
+        }
+        RefreshBuildingStatusLine(FindLocationById(structGetInt(building, "locationId")));
+    }
+}
+
 rule BuildsanityChecks
     inactive
     group Buildsanity

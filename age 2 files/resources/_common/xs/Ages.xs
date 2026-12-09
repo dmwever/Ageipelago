@@ -219,7 +219,7 @@ rule AgesUpdate
 
     if (reached > agesSeen) {
         agesSeen = reached;
-        RefreshDescriptions();
+        RefreshBuildingDescriptions();
     }
 
     if (reached == apMaxAge - DARK_AGE) {
