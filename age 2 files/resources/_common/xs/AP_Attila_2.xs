@@ -9,39 +9,76 @@ void GiveScenarioItems() {
   ReadScenarioItemFile("ATT2");
 }
 
+void SetScenarioAge() {
+  SetVanillaAge(CASTLE_AGE);
+  SetMaxAge(CASTLE_AGE);
+}
+
 void main() {
   SetScenarioId(102);
   InitAP();
 }
 
 // Scenario-specific locations
+void CheckVictoryLocation() {
+  AP_Check_Location(10200);
+}
+
 void Victory() {
   GiveVictory();
-  AP_Check_Location(10200);
+  CheckVictoryLocation();
+}
+
+bool VictoryChecked() {
+  return (IsCheckedOnServer(10200));
 }
 
 void RedTC() {
   AP_Check_Location(10201);
 }
 
+bool RedTCChecked() {
+  return (IsCheckedOnServer(10201));
+}
+
 void GreenLumber() {
   AP_Check_Location(10202);
+}
+
+bool GreenLumberChecked() {
+  return (IsCheckedOnServer(10202));
 }
 
 void PurpleVils() {
   AP_Check_Location(10203);
 }
 
+bool PurpleVilsChecked() {
+  return (IsCheckedOnServer(10203));
+}
+
 void GreyMining() {
   AP_Check_Location(10204);
 }
 
-void CyanTC() {
+bool GreyMiningChecked() {
+  return (IsCheckedOnServer(10204));
+}
+
+void CyanTCCastle() {
   AP_Check_Location(10205);
+}
+
+bool CyanTCCastleChecked() {
+  return (IsCheckedOnServer(10205));
 }
 
 void ScythianVils() {
   AP_Check_Location(10206);
+}
+
+bool ScythianVilsChecked() {
+  return (IsCheckedOnServer(10206));
 }
 
 void BuildTC() {
@@ -52,26 +89,6 @@ void BeatTheRomans() {
   AP_Check_Location(10208);
 }
 
-void DefeatsanityRed() {
-  AP_Check_Location(10209);
-}
-
-void DefeatsanityGreen() {
-  AP_Check_Location(10210);
-}
-
-void DefeatsanityPurple() {
-  AP_Check_Location(10211);
-}
-
-void DefeatsanityGrey() {
-  AP_Check_Location(10212);
-}
-
-void DefeatsanityCyan() {
-  AP_Check_Location(10213);
-}
-
-void DefeatsanityOrange() {
-  AP_Check_Location(10214);
+void SetPavilionLayout() {
+    SetPavilionPlacement(147, 8, PAVILION_FACE_SE);
 }
