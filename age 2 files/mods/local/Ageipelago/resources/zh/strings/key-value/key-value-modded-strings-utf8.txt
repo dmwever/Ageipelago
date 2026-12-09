@@ -8,7 +8,7 @@
 990008 "Recruits Across the River\nCrossbowman ×6, Scorpion ×2"
 990009 "Loyalist Troop\nKnight ×2, Man-at-Arms ×16, Heavy Scorpion ×2, Throwing Axeman ×2"
 990010 "King's Reinforcements\nScout Cavalry ×1, Militia ×1"
-990011 "A Single Longswordsman\nChampion ×1"
+990011 "A Single Champion\nChampion ×1"
 990012 "French Artillery\nHand Cannoneer ×8, Bombard Cannon ×3, Jean Bureau ×1"
 990013 "Tayichi'ud Tribe\nLight Cavalry ×5"
 990014 "Ungirrad Tribe\nMangudai ×3, Monk ×1"
