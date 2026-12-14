@@ -72,6 +72,10 @@ bool isChemistry(vector tech = cInvalidVector) {
     return (structGetInt(tech, "id") == CHEMISTRY_TECH);
 }
 
+bool isSpies(vector tech = cInvalidVector) {
+    return (structGetInt(tech, "id") == SPIES_TREASON_TECH);
+}
+
 bool hasNoEffect(vector tech = cInvalidVector) {
     if (isHeavyWarships(tech)) {
         return (false);
@@ -304,7 +308,11 @@ void tryApplyEffect(vector tech = cInvalidVector, bool atStartup = false) {
     if (hasNoEffect(tech)) {
         return;
     }
-    bool mustResearch = (AP_TS_BEHAVIOR == BEHAVIOR_MUST_RESEARCH)
+    int behavior = AP_TS_BEHAVIOR;
+    if (isSpies(tech)) {
+        behavior = AP_TS_SPIES;
+    }
+    bool mustResearch = (behavior == BEHAVIOR_MUST_RESEARCH)
                      || structGetBool(tech, "isUpgrade");
     if (atStartup && grantedByVanilla(tech) && structGetBool(tech, "isUpgrade") == false) {
         mustResearch = false;
