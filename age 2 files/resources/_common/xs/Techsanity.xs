@@ -309,7 +309,7 @@ void tryApplyEffect(vector tech = cInvalidVector, bool atStartup = false) {
         return;
     }
     int behavior = AP_TS_BEHAVIOR;
-    if (isSpies(tech)) {
+    if (isSpies(tech) && AP_TS_SPIES != -1) {
         behavior = AP_TS_SPIES;
     }
     bool mustResearch = (behavior == BEHAVIOR_MUST_RESEARCH)
