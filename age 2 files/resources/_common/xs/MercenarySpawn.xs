@@ -104,9 +104,9 @@ rule MercenarySpawnLoop
 {
     MusterPending();
     for (seat = 0; < MERCENARY_SEAT_COUNT) {
-        if (SeatState(seat) == SEAT_OFFERED && IsSeatResearching(seat)) {
+        if (SeatState(seat) == SEAT_OFFERED && HasSeatResearchStarted(seat)) {
             if (HasPavilionPlacement() == false) {
-                xsChatData("<RED>MercenarySpawn: seat " + seat + " is researching, but this"
+                xsChatData("<RED>MercenarySpawn: seat " + seat + " was recruited, but this"
                            + " scenario never called SetPavilionLayout(). Nothing can spawn.");
                 return;
             }

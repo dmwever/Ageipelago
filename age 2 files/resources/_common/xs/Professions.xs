@@ -52,6 +52,7 @@ void RefreshProfessions() {
         if (baseVillagerId < 0) {
             continue;
         }
+        writeUnitStatusLine(getUnit(findUnit(baseVillagerId)));
         if (hasAllItems(unit)) {
             setVillagerSwapGroup(structGetInt(unit, "typeId"), getVillagerSwapGroup(baseVillagerId));
             continue;

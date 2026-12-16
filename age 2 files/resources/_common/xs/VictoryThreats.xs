@@ -132,13 +132,16 @@ string ThreatOwnerLabel(int owner = -1) {
     return (xsGetPlayerColorTag(owner) + xsGetPlayerName(owner));
 }
 
+void ShowCountdown(int timerId = -1, string message = "", float extraYears = 0.0) {
+    float remaining = xsUnsyncGetTimerTimeRemaining(timerId, cTimerUnitYears, -1);
+    xsDisplayTimer(timerId, message, xsCeilToInt(remaining + extraYears), cTimerUnitYears, true, -1);
+}
+
 void ExtendCountdown(int timerId = -1, string message = "", float modifierChange = 0.0) {
     if (modifierChange == 0.0) {
         return;
     }
-    float remaining = xsUnsyncGetTimerTimeRemaining(timerId, cTimerUnitYears, -1);
-    float extension = modifierChange / THREAT_MODIFIER_PER_YEAR;
-    xsDisplayTimer(timerId, message, xsCeilToInt(remaining + extension), cTimerUnitYears, true, -1);
+    ShowCountdown(timerId, message, modifierChange / THREAT_MODIFIER_PER_YEAR);
 }
 
 bool HasCountdownExpired(int timerId = -1, int startedAt = -1) {
@@ -158,6 +161,10 @@ void LoseToThreat(string cause = "") {
 
 string WonderTimerMessage(int owner = -1) {
     return (ThreatOwnerLabel(owner) + " Wonder <TIMER>");
+}
+
+string RelicTimerMessage(int holder = -1) {
+    return (ThreatOwnerLabel(holder) + " Relics <TIMER>");
 }
 
 int FindWonderSlot(int unitId = -1) {
@@ -307,9 +314,21 @@ void StartWonderCountdown(int slot = -1) {
                           false, true, "", THREATENED_PLAYER);
 }
 
+void ClearThreatTimer(int timerId = -1) {
+    xsClearTimer(timerId, -1);
+    for (slot = 0; < THREAT_WONDER_CAPACITY) {
+        if (slot != timerId && IsWonderCounting(slot)) {
+            ShowCountdown(slot, WonderTimerMessage(xsArrayGetInt(wonderSlotOwners, slot)));
+        }
+    }
+    if (relicCounting && timerId != THREAT_WONDER_CAPACITY) {
+        ShowCountdown(THREAT_WONDER_CAPACITY, RelicTimerMessage(relicHolder));
+    }
+}
+
 void ReleaseWonderSlot(int slot = -1) {
     if (xsArrayGetBool(wonderSlotCounting, slot)) {
-        xsClearTimer(slot, -1);
+        ClearThreatTimer(slot);
     }
     ClearWonderReveal(slot);
     ClearFootprint(slot);
@@ -460,10 +479,6 @@ rule WonderThreatWatch
     }
 }
 
-string RelicTimerMessage(int holder = -1) {
-    return (ThreatOwnerLabel(holder) + " Relics <TIMER>");
-}
-
 bool IsRelicThreatHolder(int player = -1) {
     if (player == THREATENED_PLAYER || player <= 0) {
         return (false);
@@ -606,7 +621,7 @@ void StartRelicCountdown(int holder = -1) {
 void CancelRelicCountdown() {
     relicCounting = false;
     relicHolder = -1;
-    xsClearTimer(THREAT_WONDER_CAPACITY, -1);
+    ClearThreatTimer(THREAT_WONDER_CAPACITY);
     ClearRelicRevealers();
 }
 

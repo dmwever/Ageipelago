@@ -19,16 +19,28 @@ void main() {
 }
 
 // Scenario-specific locations
+void CheckVictoryLocation() {
+  AP_Check_Location(30600);
+}
+
 // Winning also sends Subotai Arrives: a run that razes all four Hungarian
 // strongholds before the fortieth minute never sees him turn up.
 void Victory() {
   GiveVictory();
-  AP_Check_Location(30600);
+  CheckVictoryLocation();
   AP_Check_Location(30601);
+}
+
+bool VictoryChecked() {
+  return (IsCheckedOnServer(30600));
 }
 
 void SubotaiArrives() {
   AP_Check_Location(30601);
+}
+
+bool SubotaiArrivesChecked() {
+  return (IsCheckedOnServer(30601));
 }
 
 void SetPavilionLayout() {

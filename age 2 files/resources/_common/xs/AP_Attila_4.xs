@@ -19,9 +19,17 @@ void main() {
 }
 
 // Scenario-specific locations
+void CheckVictoryLocation() {
+  AP_Check_Location(10400);
+}
+
 void Victory() {
   GiveVictory();
-  AP_Check_Location(10400);
+  CheckVictoryLocation();
+}
+
+bool VictoryChecked() {
+  return (IsCheckedOnServer(10400));
 }
 
 void DefeatBurgundyAll() {
@@ -32,16 +40,32 @@ void DefeatMetz() {
   AP_Check_Location(10402);
 }
 
+bool DefeatMetzChecked() {
+  return (IsCheckedOnServer(10402));
+}
+
 void DefeatOrleans() {
   AP_Check_Location(10403);
+}
+
+bool DefeatOrleansChecked() {
+  return (IsCheckedOnServer(10403));
 }
 
 void DefeatRomanArmy() {
   AP_Check_Location(10404);
 }
 
+bool DefeatRomanArmyChecked() {
+  return (IsCheckedOnServer(10404));
+}
+
 void TributeBurgundyAll() {
   AP_Check_Location(10405);
+}
+
+bool TributeBurgundyAllChecked() {
+  return (IsCheckedOnServer(10405));
 }
 
 void CastleBurgundyAll() {

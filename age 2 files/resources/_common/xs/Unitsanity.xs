@@ -110,7 +110,8 @@ void appendId(int list = -1, int capacity = 0, int value = -1) {
 }
 
 void addUnit(int locationId = -1, int typeId = -1, int lineId = -1, int age = 0,
-             int tier = 0, int upgradeItemId = -1, int cavemanExempt = 0) {
+             int tier = 0, int upgradeItemId = -1, int cavemanExempt = 0,
+             int tooltipId = -1) {
     if (unitTableCount >= UNIT_CAPACITY || typeId < 1) {
         return;
     }
@@ -125,11 +126,13 @@ void addUnit(int locationId = -1, int typeId = -1, int lineId = -1, int age = 0,
     structSetInt(unit, "age", age);
     structSetInt(unit, "tier", tier);
     structSetInt(unit, "upgradeItemId", upgradeItemId);
+    structSetInt(unit, "tooltipId", tooltipId);
     structSetBool(unit, "cavemanExempt", cavemanExempt == 1);
     structSetBool(unit, "trainable", true);
     structSetInt(unit, "owned", 0);
     structSetBool(unit, "hasItems", false);
     structSetBool(unit, "locked", false);
+    structSetBool(unit, "hasStatusLine", false);
     setIdList(unit, "itemIds",
               xsArrayCreateInt(UNIT_ITEM_CAPACITY, -1, "us-items-" + unitTableCount));
     setIdList(unit, "variantIds",
@@ -192,6 +195,48 @@ int canonicalTypeOf(int typeId = -1) {
     return (canonical);
 }
 
+int bakedNameId(vector row = cInvalidVector) {
+    return (structGetInt(row, "tooltipId") - EXTENDED_TOOLTIP_OFFSET);
+}
+
+int lineTypeWithNameId(int lineId = -1, float nameId = -1.0) {
+    for (j = 0; < unitTableCount) {
+        vector row = getUnit(j);
+        if (structGetInt(row, "lineId") != lineId) {
+            continue;
+        }
+        if (nameId == bakedNameId(row)) {
+            return (structGetInt(row, "typeId"));
+        }
+    }
+    return (-1);
+}
+
+int resolvedTypeOf(int unitId = -1) {
+    int copyId = xsGetUnitCopyId(unitId);
+    if (copyId != xsGetUnitObjectId(unitId)) {
+        return (copyId);
+    }
+    int index = findUnit(copyId);
+    if (index < 0) {
+        return (copyId);
+    }
+    vector row = getUnit(index);
+    int lineId = structGetInt(row, "lineId");
+    if (lineId < 0) {
+        return (copyId);
+    }
+    float nameId = xsGetUnitAttribute(unitId, cNameId, 0);
+    if (nameId == bakedNameId(row)) {
+        return (copyId);
+    }
+    int matched = lineTypeWithNameId(lineId, nameId);
+    if (matched < 0) {
+        return (copyId);
+    }
+    return (matched);
+}
+
 void setObjectDisable(int objectId = -1, float disableFlag = 1.0, bool enable = false) {
     xsEffectAmount(cSetAttribute, objectId, cDisabledFlag, disableFlag, 1);
     if (enable) {
@@ -202,7 +247,8 @@ void setObjectDisable(int objectId = -1, float disableFlag = 1.0, bool enable = 
 void setUnitDisable(vector unit = cInvalidVector, float disableFlag = 1.0) {
     bool enable = false;
     if (disableFlag == 0.0 && structGetInt(unit, "tier") == 0
-        && ageReached(structGetInt(unit, "age")) && structGetBool(unit, "trainable")) {
+        && ageReached(structGetInt(unit, "age")) && structGetBool(unit, "trainable")
+        && structGetInt(unit, "upgradeItemId") < 0) {
         enable = true;
     }
     setObjectDisable(structGetInt(unit, "typeId"), disableFlag, enable);
@@ -224,6 +270,92 @@ void setUnitHidden(vector unit = cInvalidVector, bool hidden = true) {
     structSetBool(unit, "locked", hidden);
 }
 
+bool hasItem(int itemId = -1) {
+    int offset = itemId - AP_UNIT_ITEM_OFFSET;
+    if (offset < 0 || offset >= UNIT_ITEM_SPAN) {
+        return (false);
+    }
+    return (xsArrayGetBool(receivedItems, offset));
+}
+
+string professionIcon(int itemId = -1, string held = "", string missing = "") {
+    if (hasItem(itemId)) {
+        return (materialIcon(held));
+    }
+    return (materialIcon(missing));
+}
+
+void writeUnitStatusLine(vector unit = cInvalidVector) {
+    int lineId = -1;
+    if (AP_US_MODE == UNITSANITY_ALL && structGetBool(unit, "cavemanExempt") == false) {
+        lineId = structGetInt(unit, "lineId");
+    }
+    string rows = "";
+    string vanilla = "";
+    for (tier = 0; <= MAX_UNIT_TIER) {
+        for (j = 0; < unitTableCount) {
+            vector member = getUnit(j);
+            if (structGetInt(member, "tier") != tier) {
+                continue;
+            }
+            if (member != unit && (lineId < 0 || structGetInt(member, "lineId") != lineId)) {
+                continue;
+            }
+            int tooltipId = structGetInt(member, "tooltipId");
+            if (vanilla == "" && tooltipId >= 0) {
+                vanilla = xsGetString(tooltipId);
+            }
+            vector memberLocation = FindLocationById(structGetInt(member, "locationId"));
+            if (ShouldDecorateLocation(memberLocation) == false) {
+                continue;
+            }
+            string name = "";
+            if (lineId >= 0) {
+                name = xsGetString(tooltipId - EXTENDED_TOOLTIP_OFFSET);
+            }
+            rows = rows + CheckedSegment(memberLocation, name) + "\n";
+        }
+    }
+    if (vanilla == "") {
+        return;
+    }
+    string banner = "";
+    if (structGetBool(unit, "cavemanExempt") && structGetInt(unit, "lineId") >= 0
+        && structGetInt(unit, "tier") == 0) {
+        banner = ProfessionRow();
+    }
+    for (j = 0; < unitTableCount) {
+        vector target = getUnit(j);
+        if (target != unit && (lineId < 0 || structGetInt(target, "lineId") != lineId)) {
+            continue;
+        }
+        if (rows != "") {
+            xsSetObjectDescription(1, structGetInt(target, "typeId"), rows + vanilla + banner);
+            structSetBool(target, "hasStatusLine", true);
+        } else if (structGetBool(target, "hasStatusLine")) {
+            xsSetObjectDescription(1, structGetInt(target, "typeId"),
+                                   xsGetString(structGetInt(target, "tooltipId")));
+            structSetBool(target, "hasStatusLine", false);
+        }
+    }
+}
+
+void RefreshUnitStatusLine(vector location = cInvalidVector) {
+    if (unitsanityReady == false || location == cInvalidVector) {
+        return;
+    }
+    int locationId = structGetInt(location, "id");
+    if (FindLocationById(locationId) == cInvalidVector) {
+        return;
+    }
+    for (j = 0; < unitTableCount) {
+        vector unit = getUnit(j);
+        if (structGetInt(unit, "locationId") == locationId) {
+            writeUnitStatusLine(unit);
+        }
+    }
+}
+
 void MarkRowOwned(int index = -1) {
     if (index < 0) {
         return;
@@ -238,6 +370,7 @@ void MarkRowOwned(int index = -1) {
     }
     structSetInt(unit, "owned", 1);
     AP_Check_Location(locationId);
+    RefreshUnitStatusLine(FindLocationById(locationId));
 }
 
 bool MarkOwnedByType(int typeId = -1) {
@@ -264,18 +397,10 @@ void checkOwnedUnits(int units = -1) {
         if (unitId < 0 || IsUnitUntracked(unitId)) {
             continue;
         }
-        if (MarkOwnedByType(xsGetUnitCopyId(unitId)) == false) {
+        if (MarkOwnedByType(resolvedTypeOf(unitId)) == false) {
             MarkOwnedByType(xsGetUnitObjectId(unitId));
         }
     }
-}
-
-bool hasItem(int itemId = -1) {
-    int offset = itemId - AP_UNIT_ITEM_OFFSET;
-    if (offset < 0 || offset >= UNIT_ITEM_SPAN) {
-        return (false);
-    }
-    return (xsArrayGetBool(receivedItems, offset));
 }
 
 bool hasAllItems(vector unit = cInvalidVector) {
@@ -307,8 +432,39 @@ void refreshUnitLocks() {
             }
             cavemanTargetsStale = true;
             unitsDirty = true;
+            TryActivateUpgrade(structGetInt(unit, "upgradeItemId"));
         }
     }
+}
+
+bool IsUnitRowLocked(int typeId = -1) {
+    if (unitsanityReady == false) {
+        return (false);
+    }
+    int index = findUnit(typeId);
+    if (index < 0) {
+        return (false);
+    }
+    vector unit = getUnit(index);
+    return (structGetBool(unit, "trainable") && structGetBool(unit, "locked"));
+}
+
+bool IsUpgradeRowLocked(int upgradeItemId = -1) {
+    if (unitsanityReady == false || upgradeItemId < 0) {
+        return (false);
+    }
+    bool targeted = false;
+    for (j = 0; < unitTableCount) {
+        vector unit = getUnit(j);
+        if (structGetInt(unit, "upgradeItemId") != upgradeItemId) {
+            continue;
+        }
+        if (structGetBool(unit, "locked") == false) {
+            return (false);
+        }
+        targeted = true;
+    }
+    return (targeted);
 }
 
 void UnlockUnitItem(int itemId = -1) {
@@ -330,11 +486,13 @@ void InitUnitsanityStructs() {
     defineStructAttribute("Unit", "age", TYPE_INT);
     defineStructAttribute("Unit", "tier", TYPE_INT);
     defineStructAttribute("Unit", "upgradeItemId", TYPE_INT);
+    defineStructAttribute("Unit", "tooltipId", TYPE_INT);
     defineStructAttribute("Unit", "cavemanExempt", TYPE_BOOL);
     defineStructAttribute("Unit", "trainable", TYPE_BOOL);
     defineStructAttribute("Unit", "owned", TYPE_INT);
     defineStructAttribute("Unit", "hasItems", TYPE_BOOL);
     defineStructAttribute("Unit", "locked", TYPE_BOOL);
+    defineStructAttribute("Unit", "hasStatusLine", TYPE_BOOL);
     defineStructAttribute("Unit", "itemIds", TYPE_INT_ARRAY);
     defineStructAttribute("Unit", "variantIds", TYPE_INT_ARRAY);
 
