@@ -19,17 +19,33 @@ void main() {
 }
 
 // Scenario-specific locations
+void CheckVictoryLocation() {
+  AP_Check_Location(30200);
+}
+
 void Victory() {
   GiveVictory();
-  AP_Check_Location(30200);
+  CheckVictoryLocation();
+}
+
+bool VictoryChecked() {
+  return (IsCheckedOnServer(30200));
 }
 
 void MakeKushlukFlee() {
   AP_Check_Location(30201);
 }
 
+bool MakeKushlukFleeChecked() {
+  return (IsCheckedOnServer(30201));
+}
+
 void TakeTayichiudVillage() {
   AP_Check_Location(30202);
+}
+
+bool TakeTayichiudVillageChecked() {
+  return (IsCheckedOnServer(30202));
 }
 
 void SetPavilionLayout() {

@@ -13,7 +13,19 @@ extern const int FEUDAL_AGE_TECH = 101;
 extern const int CASTLE_AGE_TECH = 102;
 extern const int IMPERIAL_AGE_TECH = 103;
 
+/* Hidden techs that go Done once two qualifying buildings stand; each age tech requires its own.
+   Not the gate unit ids 659 and 661 further down, which share the numbers. */
+
+extern const int FEUDAL_AGE_BUILDINGS_TECH = 659;
+extern const int CASTLE_AGE_BUILDINGS_TECH = 660;
+extern const int IMPERIAL_AGE_BUILDINGS_TECH = 661;
+
+extern const int FEUDAL_AGE_TOOLTIP = 28101;
+extern const int CASTLE_AGE_TOOLTIP = 28102;
+extern const int IMPERIAL_AGE_TOOLTIP = 28103;
+
 extern const float STATE_DISABLE = 0.0;
+extern const float STATE_NOT_READY = 1.0;
 extern const float STATE_ENABLE = 2.0;
 extern const float STATE_DONE = 3.0;
 
@@ -26,10 +38,33 @@ extern const int TECH_ATTR_COST_LAST = 3;
 
 extern const int NOOP_EFFECT = 0;
 
+extern const int AP_RESOURCE_ITEM_MIN    = 1;
+extern const int AP_RESOURCE_ITEM_MAX    = 25;
+
+extern const int AP_AGE_ITEM_MIN         = 25;
+extern const int AP_AGE_ITEM_MAX         = 30;
+
+extern const int AP_BUILDING_ITEM_OFFSET = 200;
+extern const int AP_BUILDING_ITEM_MAX    = 300;
+
+extern const int AP_PROGRESSION_ITEM_MIN = 1000;
+extern const int AP_PROGRESSION_ITEM_MAX = 3000;
+
+extern const int AP_TECH_ITEM_MAX        = 4000;
+
+extern const int AP_MERC_ITEM_MIN        = 4000;
+extern const int AP_MERC_ITEM_MAX        = 5000;
+
+extern const int AP_TRAP_ITEM_MIN        = 5000;
+extern const int AP_TRAP_ITEM_MAX        = 5100;
+
 /* Techs */
 
 extern const int TECH_CAPACITY = 400;
 extern const int TECH_ITEM_OFFSET = 3600;
+/* A tooltipId less this is the object's name string id (GameStrings.extended_tooltip_id). */
+extern const int EXTENDED_TOOLTIP_OFFSET = 21000;
+extern const int MAX_UNIT_TIER = 4;
 
 extern const int AP_UNIT_ITEM_OFFSET = 300;
 extern const int UNIT_ITEM_SPAN = 500;   /* 300-799: lines, upgrades, building units, professions */
@@ -70,6 +105,26 @@ extern const int FAST_FIRE_SHIP = 532;
 extern const int GALLEON_EFFECT = 170;
 extern const int CARRACK_EFFECT = 911;
 extern const int FAST_FIRE_SHIP_EFFECT = 235;
+
+extern const int WARSHIPS_TECH = 34;
+extern const int WARSHIPS_LINES = 3;
+extern const int GALLEY = 539;
+extern const int WAR_GALLEY = 21;
+extern const int FIRE_GALLEY = 1103;
+extern const int FIRE_SHIP = 529;
+extern const int HULK = 2626;
+extern const int WAR_HULK = 2627;
+
+extern const int CHEMISTRY_TECH = 47;
+extern const int CHEMISTRY_UNITS = 3;
+extern const int CANNON_GALLEON_TECH = 37;
+extern const int HAND_CANNONEER_TECH = 85;
+extern const int BOMBARD_CANNON_TECH = 188;
+extern const int CANNON_GALLEON_EFFECT = 173;
+extern const int HAND_CANNONEER_EFFECT = 174;
+extern const int BOMBARD_CANNON_EFFECT = 172;
+
+extern const int SPIES_TREASON_TECH = 408;
 
 /* Techsanity */
 
@@ -268,6 +323,10 @@ extern const int TRAP_SCAN_CAPACITY = 512;
 // already been paid out. -1 is taken: it marks an empty slot elsewhere in the protocol.
 extern const int AP_ITEM_SKIP = -2;
 
+// How long a scenario the client refused as not unlocked shows "Scenario not Unlocked" before
+// ConnectAP defeats the player.
+extern const int LOCKED_SCENARIO_DEFEAT_SECONDS = 7;
+
 /* Victory threats */
 
 extern const int THREATENED_PLAYER = 1;
@@ -294,3 +353,13 @@ extern const int THREAT_FOUNDATION_LOS = 1;
 extern const int THREAT_FOUNDATION_ROWS = 5;
 extern const int THREAT_FOUNDATION_CAPACITY = 25;
 extern const int MAP_REVEALER = 837;
+
+extern const int CLASSIFICATION_ENTRY_BYTES = 8;
+
+/* AP.xsdat as the client's ping_game writes it: 13 ints. */
+extern const int CLIENT_PACKET_BYTES = 52;
+
+extern const int LOCATION_CLASS_UNSCOUTED = 0;
+extern const int LOCATION_CLASS_PROGRESSION = 1;
+extern const int LOCATION_CLASS_USEFUL = 2;
+extern const int LOCATION_CLASS_FILLER = 3;

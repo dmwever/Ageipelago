@@ -199,6 +199,7 @@ void transformUnit(int unitId = -1, int toTypeId = -1, int originalTypeId = -1) 
     } else {
         rememberOriginalType(created, originalTypeId);
     }
+    OnUnitReplaced(unitId, created);
 }
 
 void forgetCavemanTargets() {
@@ -225,7 +226,12 @@ void ApplyCaveman(int units = -1) {
                 || isUnitCavemanImmune(unitId)) {
             continue;
         }
-        int currentTypeId = canonicalTypeOf(xsGetUnitObjectId(unitId));
+        int objectId = xsGetUnitObjectId(unitId);
+        int liveTypeId = objectId;
+        if (xsGetUnitCopyId(unitId) == objectId) {
+            liveTypeId = resolvedTypeOf(unitId);
+        }
+        int currentTypeId = canonicalTypeOf(liveTypeId);
         int originalTypeId = originalTypeOf(unitId);
         if (originalTypeId == CAVEMAN_REMOVED) {
             continue;

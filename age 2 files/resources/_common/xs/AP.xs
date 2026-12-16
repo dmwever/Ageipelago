@@ -1,6 +1,8 @@
 include "./AP_Constants.xs";
+include "./AP_Headers.xs";
 include "./SlotData.xs";
 include "./AP_Globals.xs";
+include "./Descriptions.xs";
 include "./ItemHandler.xs";
 include "./MercenaryLedger.xs";
 include "./MercenarySeats.xs";
@@ -26,21 +28,20 @@ int scenarioItemsRead = 0;
 int checkedLocationsCount = 0;
 int reportedMissingItems = 0;
 int clientElsewhere = 0;
+int refusedAt = -1; // game time the client refused this scenario as not unlocked; -1 if not
 
 bool AP_INITIALIZED = false;
 
-bool CheckScenario() {
+// The scenario id the client wrote first in AP.xsdat, or 0 with no file. The client writes this
+// scenario's id negated while it refuses it as not unlocked.
+int ClientScenarioId() {
     bool opened = xsOpenFile("AP");
     if (opened == false) {
-        return (false);
+        return (0);
     }
     int receivedScenarioId = xsReadInt();
-    if (receivedScenarioId != scenarioId) {
-        xsCloseFile();
-        return (false);
-    }
     xsCloseFile();
-    return (true);
+    return (receivedScenarioId);
 }
 
 void ReportMismatch(string field = "", string received = "", string expected = "") {
@@ -91,10 +92,19 @@ void AP_Write()
     xsCloseFile();
 }
 
+void MarkCompleted() {
+    completed = 1;
+    AnnounceVictory();
+}
+
 void AP_Read()
 {
     bool opened = xsOpenFile("AP");
     if (opened == false) {
+        return;
+    }
+    if (xsGetFileSize() < CLIENT_PACKET_BYTES) {
+        xsCloseFile();
         return;
     }
 
@@ -156,6 +166,9 @@ void AP_Read()
         xsCloseFile();
         return;
     }
+    if (clientElsewhere == 1) {
+        xsChatData("<GREEN>Client Connected!");
+    }
     clientElsewhere = 0;
 
     int items = xsReadInt();
@@ -174,9 +187,8 @@ void AP_Read()
     if (messages == 1) {
         xsEnableRule("ReadMessages");
     }
-    completed = xsReadInt();
-    if (completed == 1) {
-        AnnounceVictory();
+    if (xsReadInt() == 1) {
+        MarkCompleted();
     }
     AckMercenary(xsReadInt());
     xsCloseFile();
@@ -185,6 +197,29 @@ void AP_Read()
 void AP_Check_Location(int locationId = -1)
 {
     SetScenarioLocationComplete(locationId);
+}
+
+void RefreshLocationDescription(vector location = cInvalidVector)
+{
+    if (location == cInvalidVector) {
+        return;
+    }
+    int locationId = structGetInt(location, "id");
+    if (locationId >= AP_AGE_ITEM_MIN && locationId < AP_AGE_ITEM_MAX) {
+        RefreshAgeStatusLine(location);
+        return;
+    }
+    if (locationId >= AP_BUILDING_ITEM_OFFSET && locationId < AP_BUILDING_ITEM_MAX) {
+        RefreshBuildingStatusLine(location);
+        return;
+    }
+    if (locationId >= AP_UNIT_ITEM_OFFSET && locationId < AP_PROGRESSION_ITEM_MIN) {
+        RefreshUnitStatusLine(location);
+        return;
+    }
+    if (locationId >= TECH_ITEM_OFFSET && locationId < AP_TECH_ITEM_MAX) {
+        RefreshTechStatusLine(location);
+    }
 }
 
 void SetScenarioId(int id = 0) {
@@ -197,9 +232,8 @@ void ReadScenarioItemFile(string filename = "") {
         return;
     }
     int itemCount = xsGetFileSize() / 4; // byte to int
-    completed = xsReadInt();
-    if (completed == 1) {
-        AnnounceVictory();
+    if (xsReadInt() == 1) {
+        MarkCompleted();
     }
     for (i = 1; < itemCount) {
         int itemId = xsReadInt();
@@ -210,8 +244,7 @@ void ReadScenarioItemFile(string filename = "") {
 }
 
 void GiveVictory() {
-    completed = 1;
-    AnnounceVictory();
+    MarkCompleted();
     AP_Write();
 }
 
@@ -276,6 +309,7 @@ void InitAP() {
     InitMercenarySpawn();
     InitTraps();
     InitPavilion();
+    RefreshDescriptions();
     xsEnableRule("MercenarySpawnLoop");
     xsEnableRule("WriteAP");
     
@@ -296,10 +330,25 @@ rule ConnectAP
         xsChatData("<RED>This install has no Archipelago slot. Connect the client and run /install.");
         return;
     }
+    if (refusedAt >= 0) {
+        if (xsGetGameTime() - refusedAt >= LOCKED_SCENARIO_DEFEAT_SECONDS) {
+            xsDeclareVictory(1, false);
+            xsDisableSelf();
+        }
+        return;
+    }
+    int clientScenarioId = ClientScenarioId();
     if (startupGranted == 0) {
+        if (scenarioId > 0) {
+            if (clientScenarioId == 0 - scenarioId) {
+                refusedAt = xsGetGameTime();
+                xsChatData("<RED>Scenario not Unlocked");
+                return;
+            }
+        }
         xsChatData("<YELLOW>Waiting for Client Connection");
     }
-    if (CheckScenario() == false) {
+    if (clientScenarioId != scenarioId) {
         return;
     }
 
@@ -319,6 +368,9 @@ rule ConnectAP
         }
         return;
     }
+
+    LoadClassification();
+    RefreshDescriptions();
 
     xsEnableRule("ReadAP");
     xsDisableSelf();
@@ -377,18 +429,23 @@ rule MarkServerLocations
         }
 
         int locationScenarioId = locationId / 10 / 10;
+        vector location = cInvalidVector;
         if (locationScenarioId < MIN_SCENARIO_ID) {
-            vector location = FindLocationById(locationId);
-            if (location == cInvalidVector) {
-                continue;
+            location = FindLocationById(locationId);
+        }
+        else {
+            if (locationScenarioId == scenarioId) {
+                location = GetLocationById(locationId);
             }
-            structSetBool(location, "serverComplete", true);
+        }
+        if (location == cInvalidVector) {
             continue;
         }
-
-        if (locationScenarioId == scenarioId) {
-            SetServerLocationComplete(locationId);
+        if (IsServerLocationComplete(locationId)) {
+            continue;
         }
+        SetServerLocationComplete(locationId);
+        RefreshLocationDescription(location);
     }
     checkedLocationsCount = locationCount;
     xsCloseFile();

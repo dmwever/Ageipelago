@@ -192,6 +192,14 @@ Confirms that the client is still connected, and tells the game which other file
 `AP_Read` validates in order — scenario, ping, version, slot, seed — and returns early on the
 first failure, so no dispatch flag is acted on until the identity checks have passed.
 
+**Refusal.** While the running scenario is Missing or Campaign Locked, the client binds to nothing
+and writes `AP.xsdat` as a single int, the scenario id negated (`-203` for Joan 3), from
+`refuse_scenario`. `ConnectAP` reads that first int before connecting and shows
+"Scenario not Unlocked" once instead of the waiting line, then defeats the player
+`LOCKED_SCENARIO_DEFEAT_SECONDS` (7) game-seconds later. Once refused, the scenario no longer
+connects, even if the unlock arrives in that window. A positive first int always means the full
+layout.
+
 ### Mercenaries
 
 A mercenary is spent the moment the game finishes spawning it, and that has to survive a reconnect,
@@ -250,6 +258,24 @@ The game reads a location file that echoes back the locations sent in past packe
 |Name|Type|Purpose|
 |---|---|---|
 |Locations (L)|int*L|Every location the client has checked|
+
+### `classification.xsdat`
+
+Client -> Game. Read once by `ConnectAP` in `AP.xs`, into the `Location` ledger.
+
+Written once at connect from the `LocationScouts` reply, and cleared on disconnect. A mid-session
+flush leaves it alone: it carries no per-scenario state and nothing else would rewrite it. A
+location the reply does not name is absent from the file rather than written with a default, so the
+file is also the record of which locations this seed has at all. The item itself is never named,
+and a trap wears one of the three ordinary classes, derived from the seed tag and the location id.
+
+Pairs, ordered by location id, until the end of the file.
+
+|Name|Type|Purpose|
+|---|---|---|
+|LocationId|int|The location|
+|Classification|int|1 progression, 2 useful, 3 filler|
+|...|...|Repeated to the end of the file|
 
 ### `buildings.xsdat`
 

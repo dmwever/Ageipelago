@@ -79,6 +79,12 @@ the game which other files to read.
 `AP_Read` validates in order — scenario, ping, version, slot — and returns on the first failure, so no
 dispatch flag is acted on until identity checks pass. An unchanged ping also returns early.
 
+A **negative** ScenarioId is a refusal: the client writes `-scenarioId` as the file's only int while
+that scenario is Missing or Campaign Locked (`refuse_scenario`), and `ConnectAP` shows
+"Scenario not Unlocked" once instead of waiting, then defeats the player 7 game-seconds later
+(`LOCKED_SCENARIO_DEFEAT_SECONDS`); an unlock arriving in that window does not save it. Positive ids
+keep the full layout.
+
 Each flag arms a one-shot rule (`ReadItems`, `FreeItems`, `MarkServerLocations`, `ReadMercenaries`,
 `ReadMessages`) that disables itself on every exit path, including a failed open.
 
@@ -91,6 +97,7 @@ All client → game, all in the profile folder, all fixed names (no seed tag).
 | `items.xsdat` | up to 12 unacked item ids | `ReadItems` |
 | `free_items.xsdat` | echoed ids the client no longer has in flight | `FreeItems` |
 | `locations.xsdat` | every location the client has checked | `MarkServerLocations` |
+| `classification.xsdat` | a location id and its class, paired, ordered by id | `ConnectAP`, once |
 | `buildings.xsdat` | item ids of every unlocked building | `ItemHandler.xs` |
 | `techs.xsdat` | item ids of every unlocked technology | `ItemHandler.xs` |
 | `messages.xsdat` | count, then id + length-prefixed text per message | `ReadMessages` |

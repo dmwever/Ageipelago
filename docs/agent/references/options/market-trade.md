@@ -8,7 +8,7 @@ Whether the logic may expect P1 to buy and sell at its own market.
 
 > Whether the logic may expect you to buy and sell resources at your own market.
 > Off: The market is never needed to afford anything.
-> On: A market with a steady supply of wood or food to sell can stand in for any resource.
+> On: A market with a steady supply of wood to sell can stand in for any resource.
 
 ## Generation effect
 
