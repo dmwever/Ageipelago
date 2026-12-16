@@ -20,6 +20,19 @@ int SeatButton(int seat = -1) {
     return (MERCENARY_SEAT_BUTTON_FIRST + seat);
 }
 
+int SeatHotkey(int seat = -1) {
+    if (seat == 0) {
+        return (AP_SEAT_1_HOTKEY);
+    }
+    if (seat == 1) {
+        return (AP_SEAT_2_HOTKEY);
+    }
+    if (seat == 2) {
+        return (AP_SEAT_3_HOTKEY);
+    }
+    return (AP_SEAT_4_HOTKEY);
+}
+
 // The one place a seat index becomes an instance. Out of range answers cInvalidVector, which every
 // struct getter reports as -1 instead of reading past the end of an array.
 vector SeatAt(int seat = -1) {
@@ -60,6 +73,7 @@ void HardenSeat(int seat = -1) {
     xsEffectAmount(cModifyTech, tech, cAttrSetStackingResearchCap, 1.0 * MERCENARY_SEAT_RESEARCH_CAP, 1);
     xsEffectAmount(cModifyTech, tech, cAttrSetLocation, 1.0 * PAVILION_BUILDING, 1);
     xsEffectAmount(cModifyTech, tech, cAttrSetButton, 1.0 * SeatButton(seat), 1);
+    xsEffectAmount(cModifyTech, tech, cAttrSetHotkey, 1.0 * SeatHotkey(seat), 1);
 }
 
 void InitMercenarySeats() {

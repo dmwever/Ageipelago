@@ -90,6 +90,8 @@ void SetupVictory() {
                    1.0 * PAVILION_VICTORY_BUTTON, PAVILION_OWNER);
     xsEffectAmount(cModifyTech, PAVILION_VICTORY_TECH, cAttrSetIcon,
                    1.0 * PAVILION_VICTORY_ICON, PAVILION_OWNER);
+    xsEffectAmount(cModifyTech, PAVILION_VICTORY_TECH, cAttrSetHotkey,
+                   1.0 * AP_VICTORY_HOTKEY, PAVILION_OWNER);
     xsEffectAmount(cModifyTech, PAVILION_VICTORY_TECH, cAttrSetState,
                    STATE_DISABLE, PAVILION_OWNER);
     xsSetTechDescription(PAVILION_VICTORY_TECH, PAVILION_OWNER,
