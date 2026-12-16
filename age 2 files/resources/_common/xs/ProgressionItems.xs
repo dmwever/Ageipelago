@@ -256,6 +256,9 @@ bool HasGenghis2TayichiudBase() {
 // Attila 5
 bool attila5Deathmatch = false;
 void Attila5Deathmatch() {
+    if (attila5Deathmatch) {
+        return;
+    }
     attila5Deathmatch = true;
     if (scenarioId == 105) {
         xsEffectAmount(cModResource, cAttributeFood, cAttributeAdd, 7000.0, 1);

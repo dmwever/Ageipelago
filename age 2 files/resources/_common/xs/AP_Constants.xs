@@ -104,6 +104,8 @@ extern const int CANNON_GALLEON_EFFECT = 173;
 extern const int HAND_CANNONEER_EFFECT = 174;
 extern const int BOMBARD_CANNON_EFFECT = 172;
 
+extern const int SPIES_TREASON_TECH = 408;
+
 /* Techsanity */
 
 extern const int TECHSANITY_NONE = 0;
