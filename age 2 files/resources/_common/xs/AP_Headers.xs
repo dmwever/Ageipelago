@@ -119,8 +119,8 @@ mutable vector PavilionSpawnPoint() {
     return (cInvalidVector);
 }
 
-mutable vector PavilionMusterPoint() {
-    xsChatData("<RED>PavilionMusterPoint is still the stub. APavilion.xs did not define it, so"
+mutable vector PavilionRallyPoint() {
+    xsChatData("<RED>PavilionRallyPoint is still the stub. APavilion.xs did not define it, so"
                + " mercenaries would be tasked to an invalid position.");
     return (cInvalidVector);
 }

@@ -55,6 +55,25 @@ vector PavilionMusterPoint() {
     return (PavilionOffsetPoint(PAVILION_MUSTER_OFFSET));
 }
 
+vector PavilionRallyPoint() {
+    if (pavilionId == -1) {
+        return (PavilionMusterPoint());
+    }
+    vector rally = xsGetUnitGatherPoint(pavilionId);
+    // xsc-ignore: NumDownCast
+    int targetId = xsVectorGetZ(rally);
+    if (targetId >= 0) {
+        if (xsDoesUnitExist(targetId) == false) {
+            return (PavilionMusterPoint());
+        }
+        return (xsGetUnitPosition(targetId));
+    }
+    if (xsVectorGetX(rally) < 0.0) {
+        return (PavilionMusterPoint());
+    }
+    return (xsVectorSet(xsVectorGetX(rally), xsVectorGetY(rally), 0.0));
+}
+
 int PavilionColorAt(int index = -1) {
     if (index == 0) {
         return (PAVILION_COLOR_RED);
@@ -135,6 +154,8 @@ void InitPavilion() {
         return;
     }
 
+    xsEffectAmount(cSetAttribute, PAVILION_BUILDING, cGarrisonCapacity,
+                   PAVILION_GARRISON_CAPACITY, PAVILION_OWNER);
     pavilionId = xsCreateUnit(PAVILION_BUILDING, PAVILION_OWNER, PavilionPoint(), false, false, true);
     if (pavilionId == -1) {
         xsChatData("<RED>APavilion: could not place the pavilion at " + pavilionX + ", "

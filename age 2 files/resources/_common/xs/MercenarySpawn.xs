@@ -18,7 +18,7 @@ void MusterPending() {
         return;
     }
     xsArraySetInt(musterTask, 0, pendingMuster);
-    xsTaskUnits(musterTask, cActionTypeMove, PavilionMusterPoint());
+    xsTaskUnits(musterTask, cActionTypeMove, PavilionRallyPoint());
     pendingMuster = -1;
 }
 
